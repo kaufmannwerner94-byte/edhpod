@@ -236,23 +236,33 @@ def handle_callback(tg: Telegram, cq: dict, result: dict) -> None:
             if "not modified" not in str(error):
                 raise
 
-    try:
-        folder = queuekit.find(date)
-    except SystemExit:
-        answer("That post no longer exists.")
-        edit("This post is no longer in the queue.", None)
+    # The post is found by the content it showed, not by the date in the
+    # button: reschedule.py moves posts to other dates, and a button must
+    # still approve exactly the post whose preview it sits under.
+    posts = queuekit.all_posts()
+    folder = next((f for f in posts if queuekit.fingerprint(f)[:16] == tag), None)
+    if folder is None:
+        # Edited since the preview (or deleted). Find the post this preview
+        # message belonged to and let it be previewed again.
+        previewed = [f for f in posts
+                     if (queuekit.read_json(f / "preview.json") or {}).get("message_id") == message.get("message_id")]
+        if not previewed:
+            answer("That post no longer exists.")
+            edit("This post is no longer in the queue.", None)
+            return
+        answer("This post changed since the preview. A new preview is on its way.")
+        edit("Outdated preview: the post was edited. See the new preview.", None)
+        for f in previewed:
+            if queuekit.status(f) != "published":
+                (f / "preview.json").unlink(missing_ok=True)
+                result["changed"] = True
         return
 
+    date = queuekit.date_of(folder)
     state = queuekit.status(folder)
     if state == "published":
         answer("Already published.")
         edit("Already published.", None)
-        return
-    if queuekit.fingerprint(folder)[:16] != tag:
-        answer("This post changed since the preview. A new preview is on its way.")
-        edit("Outdated preview: the post was edited. See the new preview.", None)
-        (folder / "preview.json").unlink(missing_ok=True)
-        result["changed"] = True
         return
 
     if action == "a":

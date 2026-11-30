@@ -161,6 +161,33 @@ class TelegramTest(unittest.TestCase):
         self.bot.poll(self.tg)
         self.assertEqual(self.qk.status(self.tmp / name), "queued")
 
+    def test_outdated_preview_is_sent_again(self):
+        name = "2026-11-29-card-of-the-day"
+        folder = self.tmp / name
+        stale = "a:" + self.tag(name)
+        self.qk.write_json(folder / "preview.json", {"fingerprint": self.qk.fingerprint(folder), "message_id": 99})
+        (folder / "caption.txt").write_text((folder / "caption.txt").read_text() + "\nedited")
+        self.tap(stale)
+        result = self.bot.poll(self.tg)
+        self.assertEqual(self.qk.status(folder), "queued")
+        self.assertFalse((folder / "preview.json").exists())
+        self.assertTrue(result["changed"])
+
+    def test_button_survives_reschedule(self):
+        # The button carries the old date; after reschedule.py another post
+        # sits on that date. The tap must approve the post it was shown for.
+        old = "2026-11-29-card-of-the-day"
+        tap = "a:" + self.tag(old)
+        (self.tmp / old).rename(self.tmp / "2026-12-02-card-of-the-day")
+        import testkit
+        testkit.make_post(self.tmp, "2026-11-29-budget-combo")
+        self.tap(tap)
+        self.bot.poll(self.tg)
+        self.assertEqual(self.qk.status(self.tmp / "2026-12-02-card-of-the-day"), "approved")
+        self.assertEqual(self.qk.status(self.tmp / "2026-11-29-budget-combo"), "queued")
+        edit = [p for m, p in CALLS if m == "editMessageText"][0]
+        self.assertIn("Wed 02 Dec", edit["text"])
+
     def test_strangers_are_ignored(self):
         name = "2026-11-29-card-of-the-day"
         self.tap("a:" + self.tag(name), chat="999")
