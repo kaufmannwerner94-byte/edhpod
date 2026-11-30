@@ -1,45 +1,45 @@
 {
   "format": "card-of-the-day",
-  "card": "Skullclamp",
-  "source": "https://scryfall.com/card/dst/140/skullclamp?utm_source=api",
+  "card": "Chaos Warp",
+  "source": "https://scryfall.com/card/2x2/105/chaos-warp?utm_source=api",
   "slides": [
     {
       "number": "1 / 3",
-      "card_image": "/sessions/happy-elegant-ramanujan/mnt/EDHPod/queue/2026-12-07-card-of-the-day/images/55318397-de3c-47ea-a088-72a24df5c8fa.png",
-      "card_name": "Skullclamp",
-      "role": "Card draw engine",
-      "works_in": "Any deck making 1/1 tokens",
-      "price": "$6.63 / \u20ac4.19",
-      "hook": "One mana. Equip for one, your 1/1 dies, you draw two cards. Repeat."
+      "card_image": "/sessions/happy-elegant-ramanujan/mnt/EDHPod/queue/2026-12-05-card-of-the-day/images/0c20d8d5-a54a-4d81-9211-e82a10abdde2.png",
+      "card_name": "Chaos Warp",
+      "role": "Catch-all removal",
+      "works_in": "Any deck with red in it",
+      "price": "$0.49 / \u20ac0.33",
+      "hook": "Red's answer to anything. Enchantment, artifact, planeswalker, land \u2014 pick one, it's gone."
     },
     {
-      "card_name": "Skullclamp",
+      "card_name": "Chaos Warp",
       "reasons": [
         {
-          "text": "Every 1/1 token in your deck becomes 'draw two cards' for one mana."
+          "text": "Red normally can't touch enchantments. This one touches everything."
         },
         {
-          "text": "It's colorless. There's no deck that can't run it."
+          "text": "It's a shuffle, not a destroy. Indestructible and regenerate do nothing about it."
         },
         {
-          "text": "The +1/-1 is the engine, not a drawback. That's the whole card."
+          "text": "Instant speed for three mana, and it's one of the cheapest cards in the format."
         }
       ],
       "plays_well_with": [
         {
-          "name": "Bitterblossom"
+          "name": "Beast Within"
         },
         {
-          "name": "Hangarback Walker"
+          "name": "Generous Gift"
         },
         {
-          "name": "Ophiomancer"
+          "name": "Pongify"
         }
       ],
-      "watch_out": "It kills your own one-toughness creatures. Don't clamp the mana dork you still need."
+      "watch_out": "They reveal the top card and a permanent hits play. Sometimes you trade their worst card for their best."
     },
     {
-      "question": "What's the best thing you've ever clamped?"
+      "question": "Worst Chaos Warp flip you've ever watched happen?"
     }
   ]
 }

@@ -1,18 +1,18 @@
 {
-  "retrieved_at": "2026-11-26T12:44:03Z",
-  "name": "Chaos Warp",
-  "mana_cost": "{2}{R}",
-  "cmc": 3.0,
-  "type_line": "Instant",
-  "oracle_text": "The owner of target permanent shuffles it into their library, then reveals the top card of their library. If it's a permanent card, they put it onto the battlefield.",
+  "retrieved_at": "2026-11-26T12:44:02Z",
+  "name": "Feed the Swarm",
+  "mana_cost": "{1}{B}",
+  "cmc": 2.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature or enchantment an opponent controls. You lose life equal to that permanent's mana value.",
   "color_identity": [
-    "R"
+    "B"
   ],
-  "artist": "Trevor Claxton",
-  "set_name": "Double Masters 2022",
-  "released_at": "2022-07-08",
+  "artist": "Andrey Kuzinskiy",
+  "set_name": "Commander Masters",
+  "released_at": "2023-08-04",
   "commander_legal": "legal",
-  "price_eur": "\u20ac0.33",
-  "price_both": "$0.49 / \u20ac0.33",
-  "scryfall_uri": "https://scryfall.com/card/2x2/105/chaos-warp?utm_source=api"
+  "price_eur": "\u20ac0.15",
+  "price_both": "$0.22 / \u20ac0.15",
+  "scryfall_uri": "https://scryfall.com/card/cmm/159/feed-the-swarm?utm_source=api"
 }
