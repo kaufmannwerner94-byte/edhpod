@@ -226,6 +226,18 @@ class PublishTest(unittest.TestCase):
         self.assertEqual(only["alt_text"], "welcome alt")
         self.assertEqual(META.publish_calls, 1)
 
+    def test_late_scheduled_run_keeps_its_day(self):
+        qk = self.queuekit
+        real = qk.today_utc, qk.utc_hour
+        try:
+            qk.today_utc = lambda: "2026-12-01"
+            qk.utc_hour = lambda: 0      # the 17:00 run of 30 Nov, started after midnight
+            self.assertEqual(qk.current_slot(), "2026-11-30")
+            qk.utc_hour = lambda: 17
+            self.assertEqual(qk.current_slot(), "2026-12-01")
+        finally:
+            qk.today_utc, qk.utc_hour = real
+
     def test_token_never_printed(self):
         self.approve()
         _, out = self.run_publish()

@@ -56,6 +56,19 @@ def utc_hour() -> int:
     return datetime.datetime.now(datetime.timezone.utc).hour
 
 
+def current_slot() -> str:
+    """
+    The posting day a run without an explicit date belongs to. GitHub starts
+    scheduled runs hours late on quiet repos (a 17:00 run has started at
+    00:18 the next day), so before POST_HOUR_UTC the run belongs to
+    yesterday's slot. Otherwise a late run would publish tomorrow's post early.
+    """
+    today = today_utc()
+    if utc_hour() >= POST_HOUR_UTC:
+        return today
+    return (datetime.date.fromisoformat(today) - datetime.timedelta(days=1)).isoformat()
+
+
 def now_utc() -> str:
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 

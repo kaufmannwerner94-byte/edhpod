@@ -1,8 +1,9 @@
 name: Daily post
 
 # Publishes today's approved post from queue/ to Instagram at 17:00 UTC and
-# reports the outcome on Telegram. GitHub may start scheduled runs a few
-# minutes late at busy times.
+# reports the outcome on Telegram. GitHub starts scheduled runs of this repo
+# hours late; a late run still publishes the post of the day it was meant for
+# (see current_slot in pipeline/queuekit.py), never tomorrow's.
 #
 # Run it by hand from the Actions tab to test: "dry run" (the default for
 # manual runs) does everything except the final publish call. The Approvals
@@ -15,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       date:
-        description: "Post date YYYY-MM-DD (empty = today, UTC)"
+        description: "Post date YYYY-MM-DD (empty = today from 17:00 UTC, before that yesterday)"
         required: false
         default: ""
       dry_run:

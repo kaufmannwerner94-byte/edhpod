@@ -63,7 +63,7 @@ def rebuild(folder: Path) -> None:
 
 
 def prepare(args) -> int:
-    date = args.date or queuekit.today_utc()
+    date = args.date or queuekit.current_slot()
     folder = queuekit.find(args.folder or date)
     print("post      %s" % folder.name)
 
@@ -223,7 +223,7 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("prepare", help="rebuild, check and stage today's post")
-    p.add_argument("--date", default="", help="YYYY-MM-DD, default today in UTC")
+    p.add_argument("--date", default="", help="YYYY-MM-DD; default: today from 17:00 UTC, before that yesterday")
     p.add_argument("--folder", default="", help="post folder name, overrides --date")
     p.add_argument("--site", required=True, help="directory to stage the public slides in")
     p.add_argument("--allow-unapproved", action="store_true", help="for dry runs only")
