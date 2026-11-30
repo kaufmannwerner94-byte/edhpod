@@ -5,11 +5,11 @@ How posts get from `queue/` to Instagram, and the one-time setup to switch it on
 ## How it works
 
 ```
-every 15 min   "Approvals" workflow
+every 5 min    "Approvals" workflow
                ├─ new post in queue/?  → render it → Telegram: slides + caption + [✅ Approve] [❌ Reject]
                └─ you tapped?          → record approved.json / rejected.json in the repo
 
-daily 17:00    "Daily post" workflow
+daily 17:01    "Daily post" workflow
 UTC            ├─ today's post approved? no → Telegram: "not approved yet" (approve → posts immediately)
                ├─ rebuild from live Scryfall (fresh prices), render, alt text, compliance checks
                ├─ put slides on GitHub Pages (Instagram fetches images from a public URL)
@@ -18,6 +18,11 @@ UTC            ├─ today's post approved? no → Telegram: "not approved yet"
 
 weekly         "Check Instagram token" workflow (alerts on Telegram if the token stopped working)
 ```
+
+**Who starts the workflows:** cron-job.org (Part 6). GitHub's own schedule stays in the
+workflow files only as a backup, because GitHub starts it hours late on this repo
+(a 17:00 run has started at 00:18). A late run still publishes the post of its own day,
+never tomorrow's.
 
 **What you do by hand:** tap Approve or Reject in Telegram. There are also two one-time steps the Instagram API can't do: pin the welcome post (a single tap, and Telegram reminds you) and paste the bio.
 
@@ -35,7 +40,7 @@ weekly         "Check Instagram token" workflow (alerts on Telegram if the token
 | `/status` | Queue overview: approved ●, needs review ○, rejected ✗, published ✓ |
 | `/preview 2026-12-03` | Send that post's preview again (clears any earlier decision) |
 
-Your taps are picked up within about 15 minutes; GitHub's timer is not exact. At most 5 previews are waiting at a time; the next ones arrive as you answer.
+Your taps are picked up within about 5 minutes. At most 5 previews are waiting at a time; the next ones arrive as you answer.
 
 ---
 
@@ -152,6 +157,29 @@ You don't need App Review or Business Verification to publish to your own accoun
 2. On launch day, paste the bio from `ACCOUNT-TEXT.md` into Instagram (the API can't edit the bio).
 3. When Telegram says the welcome post is published: open it in Instagram → **⋯ → Pin to your profile**.
 
+### Part 6 — External timer (cron-job.org, 10 minutes)
+
+1. **GitHub token that can only start workflows.** Avatar → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+   - Name: `cron-job`. Expiration: the longest offered. Put the date in your calendar.
+   - Repository access: **Only select repositories → edhpod**
+   - Repository permissions: **Actions: Read and write**. Nothing else.
+2. **Two cron jobs on cron-job.org**, both with method **POST** and these headers:
+
+   | Header | Value |
+   |---|---|
+   | `Accept` | `application/vnd.github+json` |
+   | `Authorization` | `Bearer github_pat_…` (the token from step 1) |
+   | `X-GitHub-Api-Version` | `2022-11-28` (accepted until March 2028) |
+   | `Content-Type` | `application/json` |
+   | `User-Agent` | `edhpod-cron` |
+
+   | Job | URL (`https://api.github.com/repos/kaufmannwerner94-byte/edhpod/actions/workflows/…`) | Schedule | Body |
+   |---|---|---|---|
+   | EDHPod Approvals | `…/approvals.yml/dispatches` | every 5 minutes | `{"ref":"main"}` |
+   | EDHPod Daily post | `…/daily-post.yml/dispatches` | daily 17:01 UTC | `{"ref":"main","inputs":{"dry_run":"false"}}` |
+
+   A test run of the approvals job must answer **204**. **Never test-run the daily job**: it publishes today's post on the spot.
+
 ---
 
 ## Day to day
@@ -161,7 +189,7 @@ You don't need App Review or Business Verification to publish to your own accoun
 - **If a post was rejected, or its date passed**, close the gap with `python3 pipeline/reschedule.py <date> --apply`, then commit and push.
 - **New content** is written by Claude into `queue/` as usual and pushed. The previews come to Telegram on their own.
 - **Approving locally still works:** `python3 pipeline/approve.py <date>`, then commit and push.
-- **Tokens:** the Instagram token never expires; a weekly check alerts you on Telegram if Meta revokes it. The GitHub token (`github_pat_…`) does expire. Renew it before the date in your calendar; it's only needed for pushing from this machine.
+- **Tokens:** the `cron-job` GitHub token expires on the date in your calendar; renew it and paste the new one into both cron jobs. The Instagram token never expires; a weekly check alerts you on Telegram if Meta revokes it. The GitHub token (`github_pat_…`) does expire. Renew it before the date in your calendar; it's only needed for pushing from this machine.
 
 ## Files
 
