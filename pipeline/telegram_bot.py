@@ -34,6 +34,7 @@ import getpass
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 import requests
@@ -67,7 +68,22 @@ class Telegram:
         self.token, self.chat_id = token, str(chat_id)
         self.http = session or requests.Session()
 
+    # Safe to repeat: reading updates does not change anything on Telegram's
+    # side. Sending is not retried, so a hiccup never produces a double message.
+    RETRIED = ("getUpdates", "getMe")
+
     def call(self, method: str, files=None, **params):
+        attempts = 3 if method in self.RETRIED else 1
+        for attempt in range(1, attempts + 1):
+            try:
+                return self._call_once(method, files, **params)
+            except RuntimeError as error:
+                if attempt == attempts or not getattr(error, "transient", False):
+                    raise
+                print("  Telegram %s hiccup, retrying: %s" % (method, error))
+                time.sleep(5 * attempt)
+
+    def _call_once(self, method: str, files=None, **params):
         data = {k: (json.dumps(v) if isinstance(v, (dict, list)) else v)
                 for k, v in params.items() if v is not None}
         try:
@@ -77,9 +93,13 @@ class Telegram:
             body = response.json()
         except (requests.RequestException, ValueError) as error:
             # The URL contains the bot token.
-            raise RuntimeError("Telegram %s failed: %s" % (method, str(error).replace(self.token, "***"))) from None
+            failure = RuntimeError("Telegram %s failed: %s" % (method, str(error).replace(self.token, "***")))
+            failure.transient = True
+            raise failure from None
         if not body.get("ok"):
-            raise RuntimeError("Telegram %s: %s" % (method, body.get("description")))
+            failure = RuntimeError("Telegram %s: %s" % (method, body.get("description")))
+            failure.transient = response.status_code >= 500 or response.status_code == 429
+            raise failure
         return body["result"]
 
     def send(self, text: str, buttons=None, reply_to=None) -> dict:

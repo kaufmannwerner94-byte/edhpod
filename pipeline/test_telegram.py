@@ -23,7 +23,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TOKEN, CHAT = "123:fake", "4242"
-CALLS, UPDATES = [], []
+CALLS, UPDATES, FAIL_NEXT = [], [], []
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -37,6 +37,15 @@ class Handler(BaseHTTPRequestHandler):
         ctype = self.headers.get("Content-Type", "")
         params = dict(urllib.parse.parse_qsl(raw.decode())) if "urlencoded" in ctype else {"multipart": True}
         CALLS.append((method, params))
+        if FAIL_NEXT and method == FAIL_NEXT[0]:
+            FAIL_NEXT.pop(0)
+            body = json.dumps({"ok": False, "description": "Bad Gateway"}).encode()
+            self.send_response(502)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         result = True
         if method == "getUpdates":
             offset = int(params.get("offset", 0))
@@ -187,6 +196,22 @@ class TelegramTest(unittest.TestCase):
         self.assertEqual(self.qk.status(self.tmp / "2026-11-29-budget-combo"), "queued")
         edit = [p for m, p in CALLS if m == "editMessageText"][0]
         self.assertIn("Wed 02 Dec", edit["text"])
+
+    def test_telegram_hiccup_is_retried(self):
+        self.bot.time.sleep = lambda s: None
+        name = "2026-11-29-card-of-the-day"
+        self.tap("a:" + self.tag(name))
+        FAIL_NEXT.append("getUpdates")
+        self.bot.poll(self.tg)
+        self.assertEqual(self.methods().count("getUpdates"), 2)
+        self.assertEqual(self.qk.status(self.tmp / name), "approved")
+
+    def test_sending_is_not_retried(self):
+        self.bot.time.sleep = lambda s: None
+        FAIL_NEXT.append("sendMessage")
+        with self.assertRaises(RuntimeError):
+            self.tg.send("hello")
+        self.assertEqual(self.methods().count("sendMessage"), 1)
 
     def test_strangers_are_ignored(self):
         name = "2026-11-29-card-of-the-day"
