@@ -23,7 +23,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TOKEN, CHAT = "123:fake", "4242"
-CALLS, UPDATES, FAIL_NEXT = [], [], []
+CALLS, UPDATES, FAIL_NEXT, RATE_LIMIT = [], [], [], []
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -37,10 +37,17 @@ class Handler(BaseHTTPRequestHandler):
         ctype = self.headers.get("Content-Type", "")
         params = dict(urllib.parse.parse_qsl(raw.decode())) if "urlencoded" in ctype else {"multipart": True}
         CALLS.append((method, params))
+        failing = None
         if FAIL_NEXT and method == FAIL_NEXT[0]:
             FAIL_NEXT.pop(0)
-            body = json.dumps({"ok": False, "description": "Bad Gateway"}).encode()
-            self.send_response(502)
+            failing = (502, {"ok": False, "description": "Bad Gateway"})
+        elif RATE_LIMIT and method == RATE_LIMIT[0]:
+            RATE_LIMIT.pop(0)
+            failing = (429, {"ok": False, "description": "Too Many Requests",
+                             "parameters": {"retry_after": 3}})
+        if failing:
+            body = json.dumps(failing[1]).encode()
+            self.send_response(failing[0])
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
@@ -196,6 +203,70 @@ class TelegramTest(unittest.TestCase):
         self.assertEqual(self.qk.status(self.tmp / "2026-11-29-budget-combo"), "queued")
         edit = [p for m, p in CALLS if m == "editMessageText"][0]
         self.assertIn("Wed 02 Dec", edit["text"])
+
+    # ------------------------------------------------------------------ /all
+
+    def send_all(self):
+        self.bot.time.sleep = lambda s: None
+        self.say("/all")
+        self.bot.poll(self.tg)
+        request = self.qk.read_json(self.bot.all_request())
+        self.assertIsNotNone(request)
+        CALLS.clear()
+        UPDATES.clear()
+        self.bot.send_all(self.tg, request)
+        self.assertFalse(self.bot.all_request().exists())
+        last = [p for m, p in CALLS if m == "sendMessage"][-1]
+        return last
+
+    def test_all_shows_every_unpublished_post_and_approves_them_at_once(self):
+        approved = self.tmp / "2026-11-28-budget-combo"
+        self.qk.approve(approved, "me")
+        self.qk.write_json(self.tmp / "2026-11-26-welcome" / "published.json", {"media_id": "1"})
+        last = self.send_all()
+        # the approved post and the queued one are shown; the published one is not
+        self.assertEqual(self.methods().count("sendMediaGroup"), 2)
+        self.assertNotIn("sendPhoto", self.methods())
+        button = json.loads(last["reply_markup"])["inline_keyboard"][0][0]
+        self.assertEqual(button["text"], "✅ Approve all 1")
+        texts = [p["text"] for m, p in CALLS if m == "sendMessage"]
+        self.assertTrue(any("Approved, goes live" in t for t in texts))
+
+        CALLS.clear()
+        self.tap(button["callback_data"], update_id=5)
+        result = self.bot.poll(self.tg)
+        self.assertEqual(self.qk.status(self.tmp / "2026-11-29-card-of-the-day"), "approved")
+        self.assertTrue(result["changed"])
+        edits = [p["text"] for m, p in CALLS if m == "editMessageText"]
+        self.assertTrue(any("Approved 1 post(s): 29 Nov" in t for t in edits))
+
+    def test_approve_all_skips_what_changed_after_the_preview(self):
+        last = self.send_all()
+        caption = self.tmp / "2026-11-29-card-of-the-day" / "caption.txt"
+        caption.write_text(caption.read_text() + "\nedited")
+        button = json.loads(last["reply_markup"])["inline_keyboard"][0][0]
+        self.tap(button["callback_data"], update_id=5)
+        self.bot.poll(self.tg)
+        self.assertEqual(self.qk.status(self.tmp / "2026-11-29-card-of-the-day"), "queued")
+        self.assertEqual(self.qk.status(self.tmp / "2026-11-28-budget-combo"), "approved")
+        edits = [p["text"] for m, p in CALLS if m == "editMessageText"]
+        self.assertTrue(any("Skipped 2026-11-29-card-of-the-day" in t for t in edits))
+
+    def test_approve_all_does_not_overrule_a_reject(self):
+        rejected = self.tmp / "2026-11-28-budget-combo"
+        self.qk.reject(rejected, "me", "")
+        last = self.send_all()
+        button = json.loads(last["reply_markup"])["inline_keyboard"][0][0]
+        self.assertEqual(button["text"], "✅ Approve all 2")  # card + welcome, not the rejected one
+        self.tap(button["callback_data"], update_id=5)
+        self.bot.poll(self.tg)
+        self.assertEqual(self.qk.status(rejected), "rejected")
+
+    def test_rate_limit_is_waited_out_even_for_sends(self):
+        self.bot.time.sleep = lambda s: None
+        RATE_LIMIT.append("sendMessage")
+        self.tg.send("hello")
+        self.assertEqual(self.methods().count("sendMessage"), 2)
 
     def test_telegram_hiccup_is_retried(self):
         self.bot.time.sleep = lambda s: None

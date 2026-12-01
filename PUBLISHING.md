@@ -38,6 +38,7 @@ never tomorrow's.
 | tap ✅ / ❌ | Approve / reject. The message then shows "↩️ … instead" if you change your mind |
 | any text right after a reject | Saved with the post as the note on what to change |
 | `/status` | Queue overview: approved ●, needs review ○, rejected ✗, published ✓ |
+| `/all` | Every post not yet published, each with its buttons, then **✅ Approve all** for the ones still waiting. It approves exactly the versions shown; anything edited since is skipped, and a rejected post stays rejected |
 | `/preview 2026-12-03` | Send that post's preview again (clears any earlier decision) |
 
 Your taps are picked up within about 5 minutes. At most 5 previews are waiting at a time; the next ones arrive as you answer.
