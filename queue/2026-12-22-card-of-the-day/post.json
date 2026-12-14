@@ -1,0 +1,45 @@
+{
+  "format": "card-of-the-day",
+  "card": "Flawless Maneuver",
+  "source": "https://scryfall.com/card/frc/25/flawless-maneuver?utm_source=api",
+  "slides": [
+    {
+      "number": "1 / 3",
+      "card_image": "../queue/2026-12-22-card-of-the-day/images/3ffe82a4-584e-4ebd-9551-a745bed01e26.png",
+      "card_name": "Flawless Maneuver",
+      "role": "Board protection",
+      "works_in": "Any deck with white",
+      "price": "$7.95 / \u20ac7.43",
+      "hook": "Your creatures gain indestructible. Free, if your commander is on the battlefield."
+    },
+    {
+      "card_name": "Flawless Maneuver",
+      "reasons": [
+        {
+          "text": "Zero mana means you can protect your board even when you're tapped out."
+        },
+        {
+          "text": "Pair it with your own wipe. Cast the wipe, respond with this, keep your board."
+        },
+        {
+          "text": "Stops destroy effects and lethal damage, the most common sweepers."
+        }
+      ],
+      "plays_well_with": [
+        {
+          "name": "Heroic Intervention"
+        },
+        {
+          "name": "Blasphemous Act"
+        },
+        {
+          "name": "Wrath of God"
+        }
+      ],
+      "watch_out": "No help against exile, -X/-X, bounce or sacrifice. And it isn't free without your commander out."
+    },
+    {
+      "question": "What's your go-to answer when someone casts a board wipe?"
+    }
+  ]
+}

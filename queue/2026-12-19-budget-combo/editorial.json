@@ -1,0 +1,33 @@
+{
+  "number": "1 / 3",
+  "combo_name": "INFINITE LIFE AND DRAIN",
+  "combo_cards": [
+    "Kitchen Finks",
+    "Solemnity"
+  ],
+  "steps": [
+    "With Solemnity on the battlefield, sacrifice Kitchen Finks to Viscera Seer.",
+    "Persist returns it, and Solemnity stops the -1/-1 counter. You gain 2 life.",
+    "Sacrifice it again. Each death, Zulaport Cutthroat drains every opponent for 1."
+  ],
+  "decklist": [
+    {
+      "card": "Kitchen Finks",
+      "role": "Combo"
+    },
+    {
+      "card": "Solemnity",
+      "role": "Combo"
+    },
+    {
+      "card": "Viscera Seer",
+      "role": "Sac outlet"
+    },
+    {
+      "card": "Zulaport Cutthroat",
+      "role": "Wins"
+    }
+  ],
+  "swap": "Any free sacrifice outlet works in Viscera Seer's slot. Carrion Feeder is just as cheap.",
+  "question": "Would you run Solemnity just for this, or does it hurt your deck too much?"
+}

@@ -1,0 +1,40 @@
+{
+  "format": "introduction",
+  "set": "Star Trek",
+  "card": "Captain James T. Kirk",
+  "source": "https://scryfall.com/card/trk/142/captain-james-t-kirk?utm_source=api",
+  "slides": [
+    {
+      "number": "1 / 3",
+      "set_name": "Star Trek",
+      "card_name": "Captain James T. Kirk",
+      "card_image": "../queue/2026-12-25-introduction/images/40a0466d-20bb-4ed5-858d-947fb9144580.png",
+      "what_it_does": "Three mana 2/2. Enters or attacks: loot, make a 1/1 Officer, or pump your team. With an empty hand you choose any of them, or all three.",
+      "best_home": "Aggressive red decks that empty their hand quickly, and Officer token decks.",
+      "take": "A small value trigger on every attack. Play out your hand and it's three triggers in one."
+    },
+    {
+      "set_name": "Star Trek",
+      "cards": [
+        {
+          "image": "../queue/2026-12-25-introduction/images/dcbe34db-0065-4960-92b8-3ea1d336e803.png",
+          "name": "Q, Stacking the Deck",
+          "take": "Four mana. Exiles until a nonland card, then any card in your hand can be traded for a copy of it to cast."
+        },
+        {
+          "image": "../queue/2026-12-25-introduction/images/5f6cbe6c-5cd8-4eec-82b7-25d5bf5641c0.png",
+          "name": "Tasha Yar, Out of Time",
+          "take": "Two mana with haste. Dies, you may play your top card. Later she comes back from the graveyard as a one-turn copy."
+        },
+        {
+          "image": "../queue/2026-12-25-introduction/images/96104754-57e2-46e9-948d-628aab2aa0ad.png",
+          "name": "Quark, Humble Proprietor",
+          "take": "Three mana. A Treasure at the start of every upkeep, not just yours. Catch: you can't sacrifice Treasures."
+        }
+      ]
+    },
+    {
+      "question": "Kirk in the command zone or in the 99?"
+    }
+  ]
+}

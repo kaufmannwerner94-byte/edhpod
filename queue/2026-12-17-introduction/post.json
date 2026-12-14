@@ -1,0 +1,40 @@
+{
+  "format": "introduction",
+  "set": "Star Trek",
+  "card": "Dr. Joseph M'Benga",
+  "source": "https://scryfall.com/card/trk/196/dr-joseph-mbenga?utm_source=api",
+  "slides": [
+    {
+      "number": "1 / 3",
+      "set_name": "Star Trek",
+      "card_name": "Dr. Joseph M'Benga",
+      "card_image": "../queue/2026-12-17-introduction/images/c27e6865-40ba-406c-9dce-d8a7a9b8035b.png",
+      "what_it_does": "Four mana 3/3. Counters you put on your creatures are doubled, and your other creatures with counters on them have hexproof.",
+      "best_home": "+1/+1 counter decks in green. Everything that already makes counters makes twice as many.",
+      "take": "A doubler that also protects the team. Just not himself, so expect him to eat the removal."
+    },
+    {
+      "set_name": "Star Trek",
+      "cards": [
+        {
+          "image": "../queue/2026-12-17-introduction/images/bd342f8b-9072-487d-8a33-b1bb149f1502.png",
+          "name": "Jadzia Dax, Living Legacy",
+          "take": "Two mana. A +1/+1 counter every turn, then green mana equal to her counters. With M'Benga it's two counters a turn."
+        },
+        {
+          "image": "../queue/2026-12-17-introduction/images/1a027761-84e7-4cbf-a629-ae9bd3d8467b.png",
+          "name": "Deanna Troi, Psychic Counsel",
+          "take": "Two mana. Your other creatures enter with an extra +1/+1 counter. Two with M'Benga, plus hexproof."
+        },
+        {
+          "image": "../queue/2026-12-17-introduction/images/ef9c5790-d909-4271-90bd-5fa4816ddd6b.png",
+          "name": "Dr. Beverly Crusher",
+          "take": "Three mana. Your lifegain triggers fire twice, her own included: two counters per life gain, four with M'Benga."
+        }
+      ]
+    },
+    {
+      "question": "M'Benga as the commander, or just the best card in your counters deck?"
+    }
+  ]
+}

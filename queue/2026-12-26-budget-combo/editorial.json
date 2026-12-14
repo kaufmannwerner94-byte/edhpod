@@ -1,0 +1,29 @@
+{
+  "number": "1 / 3",
+  "combo_name": "INFINITE SQUIRRELS",
+  "combo_cards": [
+    "Scurry Oak",
+    "Ivy Lane Denizen"
+  ],
+  "steps": [
+    "With Ivy Lane Denizen out, cast Scurry Oak. Ivy puts a +1/+1 counter on the Oak.",
+    "The counter makes a 1/1 green Squirrel. A green creature entered, so Ivy triggers again.",
+    "Target the Oak every time. Stop when you have as many Squirrels as you want."
+  ],
+  "decklist": [
+    {
+      "card": "Scurry Oak",
+      "role": "Combo"
+    },
+    {
+      "card": "Ivy Lane Denizen",
+      "role": "Combo"
+    },
+    {
+      "card": "Goblin Bombardment",
+      "role": "Wins"
+    }
+  ],
+  "swap": "No red? Any free sacrifice outlet plus Zulaport Cutthroat does the same job in black.",
+  "question": "Squirrels or Saprolings: which green token deck do you play?"
+}

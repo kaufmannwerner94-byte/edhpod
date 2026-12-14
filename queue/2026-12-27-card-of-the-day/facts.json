@@ -1,0 +1,16 @@
+{
+  "retrieved_at": "2026-12-14T12:24:58Z",
+  "name": "Solemn Simulacrum",
+  "mana_cost": "{4}",
+  "cmc": 4.0,
+  "type_line": "Artifact Creature \u2014 Golem",
+  "oracle_text": "When this creature enters, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.\nWhen this creature dies, you may draw a card.",
+  "color_identity": [],
+  "artist": "Donato Giancola",
+  "set_name": "Core Set 2021",
+  "released_at": "2020-07-03",
+  "commander_legal": "legal",
+  "price_eur": "\u20ac0.16",
+  "price_both": "$0.33 / \u20ac0.16",
+  "scryfall_uri": "https://scryfall.com/card/m21/239/solemn-simulacrum?utm_source=api"
+}

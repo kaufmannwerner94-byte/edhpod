@@ -1,0 +1,19 @@
+{
+  "card": "Eternal Witness",
+  "number": "1 / 3",
+  "role": "Recursion",
+  "works_in": "Any deck with green",
+  "hook": "Three mana. Get back any card from your graveyard, and keep a body.",
+  "reasons": [
+    "Any card. Your best removal, a counterspell, a combo piece, a land.",
+    "It's a creature, so every flicker and recursion effect gets the trigger again.",
+    "In a long Commander game it's never dead. There's always something worth getting back."
+  ],
+  "plays_well_with": [
+    "Ghostly Flicker",
+    "Restoration Angel",
+    "Ephemerate"
+  ],
+  "watch_out": "A 2/1 body dies to anything. Graveyard exile leaves it with nothing to fetch.",
+  "question": "What's the first card you get back with Eternal Witness?"
+}

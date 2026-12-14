@@ -1,0 +1,18 @@
+{
+  "retrieved_at": "2026-12-14T12:24:46Z",
+  "name": "Arcane Denial",
+  "mana_cost": "{1}{U}",
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep.\nYou draw a card at the beginning of the next turn's upkeep.",
+  "color_identity": [
+    "U"
+  ],
+  "artist": "Xi Zhang",
+  "set_name": "Masters 25",
+  "released_at": "2018-03-16",
+  "commander_legal": "legal",
+  "price_eur": "\u20ac2.23",
+  "price_both": "$2.26 / \u20ac2.23",
+  "scryfall_uri": "https://scryfall.com/card/a25/41/arcane-denial?utm_source=api"
+}

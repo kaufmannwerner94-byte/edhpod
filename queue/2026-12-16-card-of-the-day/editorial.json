@@ -1,0 +1,19 @@
+{
+  "card": "Arcane Denial",
+  "number": "1 / 3",
+  "role": "Counterspell",
+  "works_in": "Any deck with blue",
+  "hook": "Two mana, counter target spell. Any spell. They draw two later, you draw one.",
+  "reasons": [
+    "No restrictions on what it counters. Creature, wipe, tutor, commander.",
+    "It replaces itself. You still get a card back on the next upkeep.",
+    "In a four-player game, two cards to one opponent matters less than the spell you stopped."
+  ],
+  "plays_well_with": [
+    "Counterspell",
+    "Swan Song",
+    "Mystic Confluence"
+  ],
+  "watch_out": "Against the player you countered it's a card down for you. Save it for spells worth that.",
+  "question": "Which spell is worth giving an opponent two cards to stop?"
+}

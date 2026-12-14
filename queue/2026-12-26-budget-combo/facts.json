@@ -1,0 +1,29 @@
+{
+  "total": "$5.96 / \u20ac3.19",
+  "cards": [
+    {
+      "name": "Scurry Oak",
+      "price_both": "$1.90 / \u20ac0.97",
+      "set_name": "The List",
+      "oracle_text": "Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)\nWhenever one or more +1/+1 counters are put on this creature, you may create a 1/1 green Squirrel creature token.",
+      "retrieved_at": "2026-12-14T12:24:56Z",
+      "scryfall_uri": "https://scryfall.com/card/plst/MH2-172/scurry-oak?utm_source=api"
+    },
+    {
+      "name": "Ivy Lane Denizen",
+      "price_both": "$0.21 / \u20ac0.06",
+      "set_name": "Commander Legends",
+      "oracle_text": "Whenever another green creature you control enters, put a +1/+1 counter on target creature.",
+      "retrieved_at": "2026-12-14T12:24:57Z",
+      "scryfall_uri": "https://scryfall.com/card/cmr/236/ivy-lane-denizen?utm_source=api"
+    },
+    {
+      "name": "Goblin Bombardment",
+      "price_both": "$3.85 / \u20ac2.16",
+      "set_name": "Store Championships",
+      "oracle_text": "Sacrifice a creature: This enchantment deals 1 damage to any target.",
+      "retrieved_at": "2026-12-14T12:24:57Z",
+      "scryfall_uri": "https://scryfall.com/card/sch/45/goblin-bombardment?utm_source=api"
+    }
+  ]
+}

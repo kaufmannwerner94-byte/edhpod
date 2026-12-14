@@ -1,0 +1,40 @@
+{
+  "format": "introduction",
+  "set": "Star Trek",
+  "card": "Captain Pike, Fullness of Time",
+  "source": "https://scryfall.com/card/trk/188/captain-pike-fullness-of-time?utm_source=api",
+  "slides": [
+    {
+      "number": "1 / 3",
+      "set_name": "Star Trek",
+      "card_name": "Captain Pike, Fullness of Time",
+      "card_image": "../queue/2026-12-21-introduction/images/743be4c4-5c91-42bb-9942-115e903041a9.png",
+      "what_it_does": "Three mana. Power and toughness equal the number of differently named lands you control. Look at your top card any time and play lands from there.",
+      "best_home": "Green lands decks. In singleton, every nonbasic has its own name. Basics of one type count once.",
+      "take": "Extra land drops off the top, a growing body and free information. Strong for three mana."
+    },
+    {
+      "set_name": "Star Trek",
+      "cards": [
+        {
+          "image": "../queue/2026-12-21-introduction/images/c6fc3447-55de-4f5d-8d06-8d9e2ff4d5d0.png",
+          "name": "Stable Wormhole",
+          "take": "Three mana. Every time you attack, a tapped land that taps for any color. They're all named New Planet."
+        },
+        {
+          "image": "../queue/2026-12-21-introduction/images/6a5b94ba-ac1f-478e-981f-7dfc31ad02f9.png",
+          "name": "Genesis Device",
+          "take": "Three mana. Fetches a basic or Planet on entry. Later it trades lands one for one into any land cards."
+        },
+        {
+          "image": "../queue/2026-12-21-introduction/images/15ffeda3-28ac-4adf-9844-d7b051aae227.png",
+          "name": "Deep Space Scan",
+          "take": "Six mana. Draw a card for each differently named land you control."
+        }
+      ]
+    },
+    {
+      "question": "How many differently named lands does your average deck run?"
+    }
+  ]
+}

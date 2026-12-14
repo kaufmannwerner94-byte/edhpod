@@ -1,0 +1,16 @@
+Creatures you control gain indestructible until end of turn. And if you control a commander, you may cast it without paying its mana cost.
+
+That second part is the whole card. Your commander has to be on the battlefield under your control, not sitting in the command zone. When it is, you hold up a board wipe answer for zero mana, even after tapping out on your own turn.
+
+The aggressive way to use it: cast your own board wipe, hold priority, then cast Flawless Maneuver. It resolves first, your creatures are indestructible, and the wipe only hits everyone else. That works with destroy effects like Wrath of God and damage like Blasphemous Act.
+
+Know the gaps. Indestructible does nothing against exile, -X/-X effects, bounce or sacrifice. Against those, only something like a phase-out effect helps.
+
+What's your go-to answer when someone casts a board wipe?
+
+Prices are daily estimates (Cardmarket via Scryfall) and move over time.
+Unofficial Fan Content. Not approved/endorsed by Wizards of the Coast.
+
+#mtg #edh #commander #mtgcommander #magicthegathering #edhdeck #commanderdeck
+#mtgdeckbuilding #budgetcommander #edhrec #mtgfinance #magicdeck
+#mtgplayer #commanderformat

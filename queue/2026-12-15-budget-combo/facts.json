@@ -1,0 +1,29 @@
+{
+  "total": "$5.11 / \u20ac1.85",
+  "cards": [
+    {
+      "name": "Pili-Pala",
+      "price_both": "$3.39 / \u20ac0.85",
+      "set_name": "Shadowmoor",
+      "oracle_text": "Flying\n{2}, {Q}: Add one mana of any color. ({Q} is the untap symbol.)",
+      "retrieved_at": "2026-12-14T12:24:44Z",
+      "scryfall_uri": "https://scryfall.com/card/shm/258/pili-pala?utm_source=api"
+    },
+    {
+      "name": "Grand Architect",
+      "price_both": "$1.03 / \u20ac0.62",
+      "set_name": "Double Masters",
+      "oracle_text": "Other blue creatures you control get +1/+1.\n{U}: Target artifact creature becomes blue until end of turn.\nTap an untapped blue creature you control: Add {C}{C}. Spend this mana only to cast artifact spells or activate abilities of artifacts.",
+      "retrieved_at": "2026-12-14T12:24:45Z",
+      "scryfall_uri": "https://scryfall.com/card/2xm/53/grand-architect?utm_source=api"
+    },
+    {
+      "name": "Exsanguinate",
+      "price_both": "$0.69 / \u20ac0.38",
+      "set_name": "Foundations",
+      "oracle_text": "Each opponent loses X life. You gain life equal to the life lost this way.",
+      "retrieved_at": "2026-12-14T12:24:45Z",
+      "scryfall_uri": "https://scryfall.com/card/fdn/173/exsanguinate?utm_source=api"
+    }
+  ]
+}

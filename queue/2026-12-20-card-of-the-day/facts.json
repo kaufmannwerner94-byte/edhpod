@@ -1,0 +1,18 @@
+{
+  "retrieved_at": "2026-12-14T12:24:50Z",
+  "name": "Reanimate",
+  "mana_cost": "{B}",
+  "cmc": 1.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to that card's mana value.",
+  "color_identity": [
+    "B"
+  ],
+  "artist": "Johann Bodin",
+  "set_name": "Jumpstart",
+  "released_at": "2020-07-17",
+  "commander_legal": "legal",
+  "price_eur": "\u20ac8.19",
+  "price_both": "$10.25 / \u20ac8.19",
+  "scryfall_uri": "https://scryfall.com/card/jmp/270/reanimate?utm_source=api"
+}

@@ -1,0 +1,45 @@
+{
+  "format": "card-of-the-day",
+  "card": "Solemn Simulacrum",
+  "source": "https://scryfall.com/card/m21/239/solemn-simulacrum?utm_source=api",
+  "slides": [
+    {
+      "number": "1 / 3",
+      "card_image": "../queue/2026-12-27-card-of-the-day/images/7bbd2cab-538e-4932-a828-150e3e9d52ad.png",
+      "card_name": "Solemn Simulacrum",
+      "role": "Ramp + card draw",
+      "works_in": "Any deck at all",
+      "price": "$0.33 / \u20ac0.16",
+      "hook": "Four mana. A land when it enters, a card when it dies."
+    },
+    {
+      "card_name": "Solemn Simulacrum",
+      "reasons": [
+        {
+          "text": "Colorless, so every Commander deck can run it."
+        },
+        {
+          "text": "It ramps, it blocks, and it replaces itself when it trades."
+        },
+        {
+          "text": "Every flicker and sacrifice effect turns it into more lands and more cards."
+        }
+      ],
+      "plays_well_with": [
+        {
+          "name": "Restoration Angel"
+        },
+        {
+          "name": "Ashnod's Altar"
+        },
+        {
+          "name": "Deadeye Navigator"
+        }
+      ],
+      "watch_out": "Four mana for one tapped land is slow ramp. The value is the card, so let it die."
+    },
+    {
+      "question": "Is Solemn still worth a slot, or has it been power-crept?"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "retrieved_at": "2026-12-14T12:24:51Z",
+  "name": "Flawless Maneuver",
+  "mana_cost": "{2}{W}",
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "oracle_text": "If you control a commander, you may cast this spell without paying its mana cost.\nCreatures you control gain indestructible until end of turn.",
+  "color_identity": [
+    "W"
+  ],
+  "artist": "Zoltan Boros",
+  "set_name": "Reality Fracture Commander",
+  "released_at": "2026-10-02",
+  "commander_legal": "legal",
+  "price_eur": "\u20ac7.43",
+  "price_both": "$7.95 / \u20ac7.43",
+  "scryfall_uri": "https://scryfall.com/card/frc/25/flawless-maneuver?utm_source=api"
+}

@@ -1,0 +1,18 @@
+{
+  "retrieved_at": "2026-12-14T12:24:54Z",
+  "name": "Eternal Witness",
+  "mana_cost": "{1}{G}{G}",
+  "cmc": 3.0,
+  "type_line": "Creature \u2014 Human Shaman",
+  "oracle_text": "When this creature enters, you may return target card from your graveyard to your hand.",
+  "color_identity": [
+    "G"
+  ],
+  "artist": "Chris Rahn",
+  "set_name": "Commander Masters",
+  "released_at": "2023-08-04",
+  "commander_legal": "legal",
+  "price_eur": "\u20ac0.74",
+  "price_both": "$2.20 / \u20ac0.74",
+  "scryfall_uri": "https://scryfall.com/card/cmm/286/eternal-witness?utm_source=api"
+}

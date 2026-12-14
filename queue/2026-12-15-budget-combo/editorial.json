@@ -1,0 +1,29 @@
+{
+  "number": "1 / 3",
+  "combo_name": "INFINITE COLORED MANA",
+  "combo_cards": [
+    "Pili-Pala",
+    "Grand Architect"
+  ],
+  "steps": [
+    "Pay one blue mana to Grand Architect and make Pili-Pala blue until end of turn.",
+    "Tap Pili-Pala to Grand Architect for two colorless. That mana can pay for artifact abilities.",
+    "Spend it on Pili-Pala's ability: it untaps and adds one mana of any color. Repeat."
+  ],
+  "decklist": [
+    {
+      "card": "Pili-Pala",
+      "role": "Combo"
+    },
+    {
+      "card": "Grand Architect",
+      "role": "Combo"
+    },
+    {
+      "card": "Exsanguinate",
+      "role": "Wins"
+    }
+  ],
+  "swap": "No black? Blue Sun's Zenith also finishes, but only one opponent per cast.",
+  "question": "Have you ever lost to Pili-Pala, of all cards?"
+}

@@ -1,0 +1,23 @@
+{
+  "number": "1 / 3",
+  "set_code": "trk",
+  "card": "Dr. Joseph M'Benga",
+  "what_it_does": "Four mana 3/3. Counters you put on your creatures are doubled, and your other creatures with counters on them have hexproof.",
+  "best_home": "+1/+1 counter decks in green. Everything that already makes counters makes twice as many.",
+  "take": "A doubler that also protects the team. Just not himself, so expect him to eat the removal.",
+  "more": [
+    {
+      "card": "Jadzia Dax, Living Legacy",
+      "take": "Two mana. A +1/+1 counter every turn, then green mana equal to her counters. With M'Benga it's two counters a turn."
+    },
+    {
+      "card": "Deanna Troi, Psychic Counsel",
+      "take": "Two mana. Your other creatures enter with an extra +1/+1 counter. Two with M'Benga, plus hexproof."
+    },
+    {
+      "card": "Dr. Beverly Crusher",
+      "take": "Three mana. Your lifegain triggers fire twice, her own included: two counters per life gain, four with M'Benga."
+    }
+  ],
+  "question": "M'Benga as the commander, or just the best card in your counters deck?"
+}

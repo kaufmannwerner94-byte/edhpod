@@ -1,0 +1,18 @@
+A Dimir two-drop and a colorless artifact that turn one point of life loss into a whole library.
+
+Duskmantle Guildmage's first ability, for 1UB: this turn, whenever a card is put into an opponent's graveyard from anywhere, that player loses 1 life. Mindcrank: whenever an opponent loses life, that player mills that many cards.
+
+Put them together and each milled card costs a life, and each lost life mills a card. One point of damage, one milled card, or the Guildmage's own mill ability for 2UB starts it, and it runs until their library is empty.
+
+So the opponent loses life equal to the cards left in their library. If that's more than their life total, they die. If it's less, their library is empty and they lose the next time they draw. Either way they're out.
+
+The loop runs per opponent, so you need to start it for each one. That's why Gray Merchant of Asphodel is on the list: each opponent loses life when it enters, which starts the loop for all of them at once.
+
+Mill: legitimate win condition or the most annoying way to lose?
+
+Prices are daily estimates (Cardmarket via Scryfall) and move over time.
+Unofficial Fan Content. Not approved/endorsed by Wizards of the Coast.
+
+#mtg #edh #commander #mtgcommander #magicthegathering #mtgcombo #infinitecombo
+#budgetcommander #budgetmagic #commanderdeck #mtgdeckbuilding #edhrec #magicdeck
+#mtgplayer #commanderformat

@@ -1,0 +1,29 @@
+{
+  "number": "1 / 3",
+  "combo_name": "MILL THEM TO DEATH",
+  "combo_cards": [
+    "Duskmantle Guildmage",
+    "Mindcrank"
+  ],
+  "steps": [
+    "Pay 1UB on Duskmantle Guildmage. This turn, each card milled costs that opponent 1 life.",
+    "Start it: mill an opponent two with the Guildmage, or make them lose any life.",
+    "Mindcrank mills one per life lost, each card costs a life. It runs until the library is empty."
+  ],
+  "decklist": [
+    {
+      "card": "Duskmantle Guildmage",
+      "role": "Combo"
+    },
+    {
+      "card": "Mindcrank",
+      "role": "Combo"
+    },
+    {
+      "card": "Gray Merchant of Asphodel",
+      "role": "Starter"
+    }
+  ],
+  "swap": "Gray Merchant is there to start the loop on every opponent at once. Any 'each opponent loses life' card does the same.",
+  "question": "Mill: legitimate win condition or the most annoying way to lose?"
+}

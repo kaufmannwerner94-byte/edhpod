@@ -1,0 +1,23 @@
+{
+  "number": "1 / 3",
+  "set_code": "trk",
+  "card": "Captain Pike, Fullness of Time",
+  "what_it_does": "Three mana. Power and toughness equal the number of differently named lands you control. Look at your top card any time and play lands from there.",
+  "best_home": "Green lands decks. In singleton, every nonbasic has its own name. Basics of one type count once.",
+  "take": "Extra land drops off the top, a growing body and free information. Strong for three mana.",
+  "more": [
+    {
+      "card": "Stable Wormhole",
+      "take": "Three mana. Every time you attack, a tapped land that taps for any color. They're all named New Planet."
+    },
+    {
+      "card": "Genesis Device",
+      "take": "Three mana. Fetches a basic or Planet on entry. Later it trades lands one for one into any land cards."
+    },
+    {
+      "card": "Deep Space Scan",
+      "take": "Six mana. Draw a card for each differently named land you control."
+    }
+  ],
+  "question": "How many differently named lands does your average deck run?"
+}

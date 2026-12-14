@@ -1,0 +1,45 @@
+{
+  "format": "card-of-the-day",
+  "card": "Eternal Witness",
+  "source": "https://scryfall.com/card/cmm/286/eternal-witness?utm_source=api",
+  "slides": [
+    {
+      "number": "1 / 3",
+      "card_image": "../queue/2026-12-24-card-of-the-day/images/39704000-65d3-4d39-849e-a3b617376bbc.png",
+      "card_name": "Eternal Witness",
+      "role": "Recursion",
+      "works_in": "Any deck with green",
+      "price": "$2.20 / \u20ac0.74",
+      "hook": "Three mana. Get back any card from your graveyard, and keep a body."
+    },
+    {
+      "card_name": "Eternal Witness",
+      "reasons": [
+        {
+          "text": "Any card. Your best removal, a counterspell, a combo piece, a land."
+        },
+        {
+          "text": "It's a creature, so every flicker and recursion effect gets the trigger again."
+        },
+        {
+          "text": "In a long Commander game it's never dead. There's always something worth getting back."
+        }
+      ],
+      "plays_well_with": [
+        {
+          "name": "Ghostly Flicker"
+        },
+        {
+          "name": "Restoration Angel"
+        },
+        {
+          "name": "Ephemerate"
+        }
+      ],
+      "watch_out": "A 2/1 body dies to anything. Graveyard exile leaves it with nothing to fetch."
+    },
+    {
+      "question": "What's the first card you get back with Eternal Witness?"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "card": "Reanimate",
+  "number": "1 / 3",
+  "role": "Reanimation",
+  "works_in": "Any deck with black",
+  "hook": "One mana. The best creature in any graveyard is now yours.",
+  "reasons": [
+    "Any graveyard, not just yours. Their best dead creature works too.",
+    "One mana means you can reanimate and still cast something else that turn.",
+    "Sorcery-speed is fine. It's cheap enough to fit into almost any turn."
+  ],
+  "plays_well_with": [
+    "Entomb",
+    "Buried Alive",
+    "Animate Dead"
+  ],
+  "watch_out": "You lose life equal to its mana value. A ten-drop costs ten life. Count before you cast.",
+  "question": "What's the first creature you'd put in your graveyard on purpose?"
+}

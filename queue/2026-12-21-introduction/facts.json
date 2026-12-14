@@ -1,0 +1,96 @@
+{
+  "set": {
+    "object": "set",
+    "id": "b47039dc-da5a-448c-8feb-e77d458108a6",
+    "code": "trk",
+    "mtgo_code": "trk",
+    "arena_code": "trk",
+    "tcgplayer_id": 24766,
+    "name": "Star Trek",
+    "uri": "https://api.scryfall.com/sets/b47039dc-da5a-448c-8feb-e77d458108a6",
+    "scryfall_uri": "https://scryfall.com/sets/trk",
+    "search_uri": "https://api.scryfall.com/cards/search?include_extras=true&include_variations=true&order=set&q=e%3Atrk&unique=prints",
+    "released_at": "2026-11-13",
+    "set_type": "expansion",
+    "card_count": 587,
+    "digital": false,
+    "nonfoil_only": false,
+    "foil_only": false,
+    "icon_svg_uri": "https://svgs.scryfall.io/sets/trk.svg?1796619600",
+    "_fetched_at": "2026-12-14T12:14:15Z"
+  },
+  "lead": {
+    "retrieved_at": "2026-12-14T12:21:18Z",
+    "name": "Captain Pike, Fullness of Time",
+    "mana_cost": "{1}{G}{G}",
+    "cmc": 3.0,
+    "type_line": "Legendary Creature \u2014 Human Officer Scout",
+    "oracle_text": "Strange new worlds \u2014 Captain Pike's power and toughness are each equal to the number of differently named lands you control.\nYou may look at the top card of your library any time.\nYou may play lands from the top of your library.",
+    "color_identity": [
+      "G"
+    ],
+    "artist": "Joel Chaim Holtzman",
+    "set_name": "Star Trek",
+    "released_at": "2026-11-13",
+    "commander_legal": "legal",
+    "price_eur": "\u20ac0.30",
+    "price_both": "$0.36 / \u20ac0.30",
+    "scryfall_uri": "https://scryfall.com/card/trk/188/captain-pike-fullness-of-time?utm_source=api"
+  },
+  "more": [
+    {
+      "retrieved_at": "2026-12-14T12:21:19Z",
+      "name": "Stable Wormhole",
+      "mana_cost": "{2}{G}",
+      "cmc": 3.0,
+      "type_line": "Enchantment",
+      "oracle_text": "Whenever you attack, create a tapped Planet land token named New Planet with \"{T}: Add one mana of any color.\"",
+      "color_identity": [
+        "G"
+      ],
+      "artist": "Bruce Brenneise",
+      "set_name": "Star Trek",
+      "released_at": "2026-11-13",
+      "commander_legal": "legal",
+      "price_eur": "\u20ac5.01",
+      "price_both": "$4.74 / \u20ac5.01",
+      "scryfall_uri": "https://scryfall.com/card/trk/215/stable-wormhole?utm_source=api"
+    },
+    {
+      "retrieved_at": "2026-12-14T12:21:19Z",
+      "name": "Genesis Device",
+      "mana_cost": "{2}{G}",
+      "cmc": 3.0,
+      "type_line": "Legendary Artifact",
+      "oracle_text": "When Genesis Device enters, search your library for a basic land card or Planet card, put it onto the battlefield tapped, then shuffle.\n{3}{G}{G}, {T}, Sacrifice Genesis Device: Sacrifice any number of lands you control, then search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle. Activate only as a sorcery.",
+      "color_identity": [
+        "G"
+      ],
+      "artist": "Cliff Nielsen",
+      "set_name": "Star Trek",
+      "released_at": "2026-11-13",
+      "commander_legal": "legal",
+      "price_eur": "\u20ac6.55",
+      "price_both": "$5.07 / \u20ac6.55",
+      "scryfall_uri": "https://scryfall.com/card/trk/200/genesis-device?utm_source=api"
+    },
+    {
+      "retrieved_at": "2026-12-14T12:21:20Z",
+      "name": "Deep Space Scan",
+      "mana_cost": "{4}{U}{U}",
+      "cmc": 6.0,
+      "type_line": "Sorcery",
+      "oracle_text": "Strange new worlds \u2014 Draw X cards, where X is the number of differently named lands you control. You have no maximum hand size until your next turn.",
+      "color_identity": [
+        "U"
+      ],
+      "artist": "Andreia Ugrai",
+      "set_name": "Star Trek",
+      "released_at": "2026-11-13",
+      "commander_legal": "legal",
+      "price_eur": "\u20ac0.20",
+      "price_both": "$0.22 / \u20ac0.20",
+      "scryfall_uri": "https://scryfall.com/card/trk/53/deep-space-scan?utm_source=api"
+    }
+  ]
+}

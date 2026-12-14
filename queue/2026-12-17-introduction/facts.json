@@ -1,0 +1,96 @@
+{
+  "set": {
+    "object": "set",
+    "id": "b47039dc-da5a-448c-8feb-e77d458108a6",
+    "code": "trk",
+    "mtgo_code": "trk",
+    "arena_code": "trk",
+    "tcgplayer_id": 24766,
+    "name": "Star Trek",
+    "uri": "https://api.scryfall.com/sets/b47039dc-da5a-448c-8feb-e77d458108a6",
+    "scryfall_uri": "https://scryfall.com/sets/trk",
+    "search_uri": "https://api.scryfall.com/cards/search?include_extras=true&include_variations=true&order=set&q=e%3Atrk&unique=prints",
+    "released_at": "2026-11-13",
+    "set_type": "expansion",
+    "card_count": 587,
+    "digital": false,
+    "nonfoil_only": false,
+    "foil_only": false,
+    "icon_svg_uri": "https://svgs.scryfall.io/sets/trk.svg?1796619600",
+    "_fetched_at": "2026-12-14T12:14:15Z"
+  },
+  "lead": {
+    "retrieved_at": "2026-12-14T12:21:16Z",
+    "name": "Dr. Joseph M'Benga",
+    "mana_cost": "{2}{G}{G}",
+    "cmc": 4.0,
+    "type_line": "Legendary Creature \u2014 Human Doctor",
+    "oracle_text": "Other creatures you control with counters on them have hexproof.\nIf you would put one or more counters on a creature you control, put twice that many of each of those kinds of counters on that creature instead.",
+    "color_identity": [
+      "G"
+    ],
+    "artist": "Romana Kendelic",
+    "set_name": "Star Trek",
+    "released_at": "2026-11-13",
+    "commander_legal": "legal",
+    "price_eur": "\u20ac8.84",
+    "price_both": "$12.64 / \u20ac8.84",
+    "scryfall_uri": "https://scryfall.com/card/trk/196/dr-joseph-mbenga?utm_source=api"
+  },
+  "more": [
+    {
+      "retrieved_at": "2026-12-14T12:21:17Z",
+      "name": "Jadzia Dax, Living Legacy",
+      "mana_cost": "{1}{G}",
+      "cmc": 2.0,
+      "type_line": "Legendary Creature \u2014 Trill Scientist",
+      "oracle_text": "At the beginning of your first main phase, put a +1/+1 counter on Jadzia Dax, then add an amount of {G} equal to the number of counters on her.\nTransfer Symbiont \u2014 {2}{G}, Discard this card: Put two +1/+1 counters on target creature.",
+      "color_identity": [
+        "G"
+      ],
+      "artist": "John Tyler Christopher",
+      "set_name": "Star Trek",
+      "released_at": "2026-11-13",
+      "commander_legal": "legal",
+      "price_eur": "\u20ac14.55",
+      "price_both": "$18.27 / \u20ac14.55",
+      "scryfall_uri": "https://scryfall.com/card/trk/204/jadzia-dax-living-legacy?utm_source=api"
+    },
+    {
+      "retrieved_at": "2026-12-14T12:21:17Z",
+      "name": "Deanna Troi, Psychic Counsel",
+      "mana_cost": "{1}{W}",
+      "cmc": 2.0,
+      "type_line": "Legendary Creature \u2014 Betazoid Human Advisor",
+      "oracle_text": "Other creatures you control enter with an additional +1/+1 counter on them.",
+      "color_identity": [
+        "W"
+      ],
+      "artist": "Lie Setiawan",
+      "set_name": "Star Trek",
+      "released_at": "2026-11-13",
+      "commander_legal": "legal",
+      "price_eur": "\u20ac0.78",
+      "price_both": "$0.70 / \u20ac0.78",
+      "scryfall_uri": "https://scryfall.com/card/trk/11/deanna-troi-psychic-counsel?utm_source=api"
+    },
+    {
+      "retrieved_at": "2026-12-14T12:21:18Z",
+      "name": "Dr. Beverly Crusher",
+      "mana_cost": "{2}{W}",
+      "cmc": 3.0,
+      "type_line": "Legendary Creature \u2014 Human Doctor",
+      "oracle_text": "If you gaining life causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\nWhenever you gain life, put a +1/+1 counter on Dr. Crusher.",
+      "color_identity": [
+        "W"
+      ],
+      "artist": "Mattia Rangoni",
+      "set_name": "Star Trek",
+      "released_at": "2026-11-13",
+      "commander_legal": "legal",
+      "price_eur": "\u20ac9.74",
+      "price_both": "$9.87 / \u20ac9.74",
+      "scryfall_uri": "https://scryfall.com/card/trk/13/dr-beverly-crusher?utm_source=api"
+    }
+  ]
+}

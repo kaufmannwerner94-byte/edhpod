@@ -1,0 +1,96 @@
+{
+  "set": {
+    "object": "set",
+    "id": "b47039dc-da5a-448c-8feb-e77d458108a6",
+    "code": "trk",
+    "mtgo_code": "trk",
+    "arena_code": "trk",
+    "tcgplayer_id": 24766,
+    "name": "Star Trek",
+    "uri": "https://api.scryfall.com/sets/b47039dc-da5a-448c-8feb-e77d458108a6",
+    "scryfall_uri": "https://scryfall.com/sets/trk",
+    "search_uri": "https://api.scryfall.com/cards/search?include_extras=true&include_variations=true&order=set&q=e%3Atrk&unique=prints",
+    "released_at": "2026-11-13",
+    "set_type": "expansion",
+    "card_count": 587,
+    "digital": false,
+    "nonfoil_only": false,
+    "foil_only": false,
+    "icon_svg_uri": "https://svgs.scryfall.io/sets/trk.svg?1796619600",
+    "_fetched_at": "2026-12-14T12:14:15Z"
+  },
+  "lead": {
+    "retrieved_at": "2026-12-14T12:24:55Z",
+    "name": "Captain James T. Kirk",
+    "mana_cost": "{2}{R}",
+    "cmc": 3.0,
+    "type_line": "Legendary Creature \u2014 Human Officer",
+    "oracle_text": "Whenever Captain Kirk enters or attacks, choose one. If you have no cards in hand, choose one or more instead.\n\u2022 Discard a card, then draw a card.\n\u2022 Create a 1/1 red Officer creature token.\n\u2022 Creatures you control get +1/+0 until end of turn.",
+    "color_identity": [
+      "R"
+    ],
+    "artist": "Jason Pastrana",
+    "set_name": "Star Trek",
+    "released_at": "2026-11-13",
+    "commander_legal": "legal",
+    "price_eur": "\u20ac19.52",
+    "price_both": "$14.56 / \u20ac19.52",
+    "scryfall_uri": "https://scryfall.com/card/trk/142/captain-james-t-kirk?utm_source=api"
+  },
+  "more": [
+    {
+      "retrieved_at": "2026-12-14T12:24:55Z",
+      "name": "Q, Stacking the Deck",
+      "mana_cost": "{2}{R}{R}",
+      "cmc": 4.0,
+      "type_line": "Legendary Creature \u2014 Q",
+      "oracle_text": "When Q enters, shuffle your library, then exile cards from the top of your library until you exile a nonland card. That nonland card gains \"Exile a card from your hand: Create a copy of this card. You may cast the copy. Activate only during your turn and only if this card is exiled.\"",
+      "color_identity": [
+        "R"
+      ],
+      "artist": "Ryan Valle",
+      "set_name": "Star Trek",
+      "released_at": "2026-11-13",
+      "commander_legal": "legal",
+      "price_eur": "\u20ac4.25",
+      "price_both": "$5.54 / \u20ac4.25",
+      "scryfall_uri": "https://scryfall.com/card/trk/165/q-stacking-the-deck?utm_source=api"
+    },
+    {
+      "retrieved_at": "2026-12-14T12:24:56Z",
+      "name": "Tasha Yar, Out of Time",
+      "mana_cost": "{1}{R}",
+      "cmc": 2.0,
+      "type_line": "Legendary Creature \u2014 Human Officer",
+      "oracle_text": "Haste\nWhen Tasha Yar dies, exile the top card of your library. Until the end of your next turn, you may play that card.\n{2}{R}, Exile this card from your graveyard: Create a token that's a copy of this card. Sacrifice it at the beginning of the next end step. Activate only as a sorcery.",
+      "color_identity": [
+        "R"
+      ],
+      "artist": "Patricia Pria",
+      "set_name": "Star Trek",
+      "released_at": "2026-11-13",
+      "commander_legal": "legal",
+      "price_eur": "\u20ac0.19",
+      "price_both": "$0.31 / \u20ac0.19",
+      "scryfall_uri": "https://scryfall.com/card/trk/176/tasha-yar-out-of-time?utm_source=api"
+    },
+    {
+      "retrieved_at": "2026-12-14T12:21:21Z",
+      "name": "Quark, Humble Proprietor",
+      "mana_cost": "{2}{R}",
+      "cmc": 3.0,
+      "type_line": "Legendary Creature \u2014 Ferengi Rogue",
+      "oracle_text": "You can't sacrifice Treasure tokens.\nAt the beginning of each upkeep, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "color_identity": [
+        "R"
+      ],
+      "artist": "Alex Negrea",
+      "set_name": "Star Trek",
+      "released_at": "2026-11-13",
+      "commander_legal": "legal",
+      "price_eur": "\u20ac6.42",
+      "price_both": "$8.19 / \u20ac6.42",
+      "scryfall_uri": "https://scryfall.com/card/trk/166/quark-humble-proprietor?utm_source=api"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "format": "budget-combo",
+  "combo": "INFINITE LIFE AND DRAIN",
+  "sources": [
+    "https://scryfall.com/card/mb2/85/kitchen-finks?utm_source=api",
+    "https://scryfall.com/card/hou/22/solemnity?utm_source=api",
+    "https://scryfall.com/card/m11/120/viscera-seer?utm_source=api",
+    "https://scryfall.com/card/plst/GNT-36/zulaport-cutthroat?utm_source=api"
+  ],
+  "slides": [
+    {
+      "number": "1 / 3",
+      "combo_name": "INFINITE LIFE AND DRAIN",
+      "combo_cards": [
+        {
+          "name": "Kitchen Finks",
+          "image": "../queue/2026-12-19-budget-combo/images/68ed60d5-6a61-4da4-b2c7-df2be2d72762.png"
+        },
+        {
+          "name": "Solemnity",
+          "image": "../queue/2026-12-19-budget-combo/images/0a71fb62-acbd-49f5-842f-0fc9fa48afea.png"
+        }
+      ],
+      "steps": [
+        {
+          "text": "With Solemnity on the battlefield, sacrifice Kitchen Finks to Viscera Seer."
+        },
+        {
+          "text": "Persist returns it, and Solemnity stops the -1/-1 counter. You gain 2 life."
+        },
+        {
+          "text": "Sacrifice it again. Each death, Zulaport Cutthroat drains every opponent for 1."
+        }
+      ],
+      "total_usd": "$10.44",
+      "total_eur": "\u20ac7.98"
+    },
+    {
+      "decklist": [
+        {
+          "name": "Kitchen Finks",
+          "role": "Combo",
+          "price": "$0.15 / \u20ac0.09"
+        },
+        {
+          "name": "Solemnity",
+          "role": "Combo",
+          "price": "$7.95 / \u20ac5.88"
+        },
+        {
+          "name": "Viscera Seer",
+          "role": "Sac outlet",
+          "price": "$1.04 / \u20ac0.60"
+        },
+        {
+          "name": "Zulaport Cutthroat",
+          "role": "Wins",
+          "price": "$1.30 / \u20ac1.41"
+        }
+      ],
+      "total": "$10.44 / \u20ac7.98",
+      "swap": "Any free sacrifice outlet works in Viscera Seer's slot. Carrion Feeder is just as cheap."
+    },
+    {
+      "question": "Would you run Solemnity just for this, or does it hurt your deck too much?"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "format": "budget-combo",
+  "combo": "INFINITE SQUIRRELS",
+  "sources": [
+    "https://scryfall.com/card/plst/MH2-172/scurry-oak?utm_source=api",
+    "https://scryfall.com/card/cmr/236/ivy-lane-denizen?utm_source=api",
+    "https://scryfall.com/card/sch/45/goblin-bombardment?utm_source=api"
+  ],
+  "slides": [
+    {
+      "number": "1 / 3",
+      "combo_name": "INFINITE SQUIRRELS",
+      "combo_cards": [
+        {
+          "name": "Scurry Oak",
+          "image": "../queue/2026-12-26-budget-combo/images/91323e4a-4fd3-44c6-b124-277901fb8aae.png"
+        },
+        {
+          "name": "Ivy Lane Denizen",
+          "image": "../queue/2026-12-26-budget-combo/images/78bea375-8af3-4425-a418-bb5503e2dfb7.png"
+        }
+      ],
+      "steps": [
+        {
+          "text": "With Ivy Lane Denizen out, cast Scurry Oak. Ivy puts a +1/+1 counter on the Oak."
+        },
+        {
+          "text": "The counter makes a 1/1 green Squirrel. A green creature entered, so Ivy triggers again."
+        },
+        {
+          "text": "Target the Oak every time. Stop when you have as many Squirrels as you want."
+        }
+      ],
+      "total_usd": "$5.96",
+      "total_eur": "\u20ac3.19"
+    },
+    {
+      "decklist": [
+        {
+          "name": "Scurry Oak",
+          "role": "Combo",
+          "price": "$1.90 / \u20ac0.97"
+        },
+        {
+          "name": "Ivy Lane Denizen",
+          "role": "Combo",
+          "price": "$0.21 / \u20ac0.06"
+        },
+        {
+          "name": "Goblin Bombardment",
+          "role": "Wins",
+          "price": "$3.85 / \u20ac2.16"
+        }
+      ],
+      "total": "$5.96 / \u20ac3.19",
+      "swap": "No red? Any free sacrifice outlet plus Zulaport Cutthroat does the same job in black."
+    },
+    {
+      "question": "Squirrels or Saprolings: which green token deck do you play?"
+    }
+  ]
+}

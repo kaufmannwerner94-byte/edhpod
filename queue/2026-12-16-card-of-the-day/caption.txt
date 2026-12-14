@@ -1,0 +1,16 @@
+Two mana, counter target spell. No conditions on what it hits.
+
+The price is printed right on it: the player whose spell you countered may draw up to two cards at the beginning of the next turn's upkeep, and you draw one. So it replaces itself, and you've stopped whatever was about to happen.
+
+In a one-on-one game, handing your opponent two cards is a real cost. In Commander it's spread differently. One opponent gets two cards, the other two get nothing, and the board wipe, combo piece or tutor never resolved.
+
+That's also how to use it well. Spend it on the spell that would have changed the game, not on the first creature someone casts. Against small stuff you're just card-down against that player.
+
+Which spell is worth giving an opponent two cards to stop?
+
+Prices are daily estimates (Cardmarket via Scryfall) and move over time.
+Unofficial Fan Content. Not approved/endorsed by Wizards of the Coast.
+
+#mtg #edh #commander #mtgcommander #magicthegathering #edhdeck #commanderdeck
+#mtgdeckbuilding #budgetcommander #edhrec #mtgfinance #magicdeck
+#mtgplayer #commanderformat

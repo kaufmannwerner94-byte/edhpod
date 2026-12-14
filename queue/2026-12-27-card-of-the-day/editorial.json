@@ -1,0 +1,19 @@
+{
+  "card": "Solemn Simulacrum",
+  "number": "1 / 3",
+  "role": "Ramp + card draw",
+  "works_in": "Any deck at all",
+  "hook": "Four mana. A land when it enters, a card when it dies.",
+  "reasons": [
+    "Colorless, so every Commander deck can run it.",
+    "It ramps, it blocks, and it replaces itself when it trades.",
+    "Every flicker and sacrifice effect turns it into more lands and more cards."
+  ],
+  "plays_well_with": [
+    "Restoration Angel",
+    "Ashnod's Altar",
+    "Deadeye Navigator"
+  ],
+  "watch_out": "Four mana for one tapped land is slow ramp. The value is the card, so let it die.",
+  "question": "Is Solemn still worth a slot, or has it been power-crept?"
+}

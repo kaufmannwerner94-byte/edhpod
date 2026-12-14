@@ -1,0 +1,45 @@
+{
+  "format": "card-of-the-day",
+  "card": "Arcane Denial",
+  "source": "https://scryfall.com/card/a25/41/arcane-denial?utm_source=api",
+  "slides": [
+    {
+      "number": "1 / 3",
+      "card_image": "../queue/2026-12-16-card-of-the-day/images/9d1ffeb1-6c31-45f7-8140-913c397022a3.png",
+      "card_name": "Arcane Denial",
+      "role": "Counterspell",
+      "works_in": "Any deck with blue",
+      "price": "$2.26 / \u20ac2.23",
+      "hook": "Two mana, counter target spell. Any spell. They draw two later, you draw one."
+    },
+    {
+      "card_name": "Arcane Denial",
+      "reasons": [
+        {
+          "text": "No restrictions on what it counters. Creature, wipe, tutor, commander."
+        },
+        {
+          "text": "It replaces itself. You still get a card back on the next upkeep."
+        },
+        {
+          "text": "In a four-player game, two cards to one opponent matters less than the spell you stopped."
+        }
+      ],
+      "plays_well_with": [
+        {
+          "name": "Counterspell"
+        },
+        {
+          "name": "Swan Song"
+        },
+        {
+          "name": "Mystic Confluence"
+        }
+      ],
+      "watch_out": "Against the player you countered it's a card down for you. Save it for spells worth that."
+    },
+    {
+      "question": "Which spell is worth giving an opponent two cards to stop?"
+    }
+  ]
+}

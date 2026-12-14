@@ -1,0 +1,19 @@
+{
+  "card": "Blasphemous Act",
+  "number": "1 / 3",
+  "role": "Board wipe",
+  "works_in": "Any deck with red",
+  "hook": "Nine mana on paper. On a crowded Commander board it costs one red.",
+  "reasons": [
+    "One less for every creature on the battlefield, everyone's creatures included.",
+    "Thirteen damage to each creature. Almost nothing survives that without indestructible.",
+    "Red has few clean answers to a wide board. This is the best one."
+  ],
+  "plays_well_with": [
+    "Boros Reckoner",
+    "Brash Taunter",
+    "Stuffy Doll"
+  ],
+  "watch_out": "It's damage, not destroy. Indestructible creatures shrug it off, and your board dies too.",
+  "question": "Have you ever won a game off Blasphemous Act and Brash Taunter?"
+}

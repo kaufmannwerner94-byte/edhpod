@@ -1,0 +1,62 @@
+{
+  "format": "budget-combo",
+  "combo": "INFINITE COLORED MANA",
+  "sources": [
+    "https://scryfall.com/card/shm/258/pili-pala?utm_source=api",
+    "https://scryfall.com/card/2xm/53/grand-architect?utm_source=api",
+    "https://scryfall.com/card/fdn/173/exsanguinate?utm_source=api"
+  ],
+  "slides": [
+    {
+      "number": "1 / 3",
+      "combo_name": "INFINITE COLORED MANA",
+      "combo_cards": [
+        {
+          "name": "Pili-Pala",
+          "image": "../queue/2026-12-15-budget-combo/images/4892c152-1f4a-4616-8e7f-0ca4911e621a.png"
+        },
+        {
+          "name": "Grand Architect",
+          "image": "../queue/2026-12-15-budget-combo/images/14ce909d-a53e-4711-a9fd-b110433d460f.png"
+        }
+      ],
+      "steps": [
+        {
+          "text": "Pay one blue mana to Grand Architect and make Pili-Pala blue until end of turn."
+        },
+        {
+          "text": "Tap Pili-Pala to Grand Architect for two colorless. That mana can pay for artifact abilities."
+        },
+        {
+          "text": "Spend it on Pili-Pala's ability: it untaps and adds one mana of any color. Repeat."
+        }
+      ],
+      "total_usd": "$5.11",
+      "total_eur": "\u20ac1.85"
+    },
+    {
+      "decklist": [
+        {
+          "name": "Pili-Pala",
+          "role": "Combo",
+          "price": "$3.39 / \u20ac0.85"
+        },
+        {
+          "name": "Grand Architect",
+          "role": "Combo",
+          "price": "$1.03 / \u20ac0.62"
+        },
+        {
+          "name": "Exsanguinate",
+          "role": "Wins",
+          "price": "$0.69 / \u20ac0.38"
+        }
+      ],
+      "total": "$5.11 / \u20ac1.85",
+      "swap": "No black? Blue Sun's Zenith also finishes, but only one opponent per cast."
+    },
+    {
+      "question": "Have you ever lost to Pili-Pala, of all cards?"
+    }
+  ]
+}

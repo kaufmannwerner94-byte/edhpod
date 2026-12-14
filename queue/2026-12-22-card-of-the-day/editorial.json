@@ -1,0 +1,19 @@
+{
+  "card": "Flawless Maneuver",
+  "number": "1 / 3",
+  "role": "Board protection",
+  "works_in": "Any deck with white",
+  "hook": "Your creatures gain indestructible. Free, if your commander is on the battlefield.",
+  "reasons": [
+    "Zero mana means you can protect your board even when you're tapped out.",
+    "Pair it with your own wipe. Cast the wipe, respond with this, keep your board.",
+    "Stops destroy effects and lethal damage, the most common sweepers."
+  ],
+  "plays_well_with": [
+    "Heroic Intervention",
+    "Blasphemous Act",
+    "Wrath of God"
+  ],
+  "watch_out": "No help against exile, -X/-X, bounce or sacrifice. And it isn't free without your commander out.",
+  "question": "What's your go-to answer when someone casts a board wipe?"
+}

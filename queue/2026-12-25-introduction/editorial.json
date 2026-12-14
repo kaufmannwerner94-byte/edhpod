@@ -1,0 +1,23 @@
+{
+  "number": "1 / 3",
+  "set_code": "trk",
+  "card": "Captain James T. Kirk",
+  "what_it_does": "Three mana 2/2. Enters or attacks: loot, make a 1/1 Officer, or pump your team. With an empty hand you choose any of them, or all three.",
+  "best_home": "Aggressive red decks that empty their hand quickly, and Officer token decks.",
+  "take": "A small value trigger on every attack. Play out your hand and it's three triggers in one.",
+  "more": [
+    {
+      "card": "Q, Stacking the Deck",
+      "take": "Four mana. Exiles until a nonland card, then any card in your hand can be traded for a copy of it to cast."
+    },
+    {
+      "card": "Tasha Yar, Out of Time",
+      "take": "Two mana with haste. Dies, you may play your top card. Later she comes back from the graveyard as a one-turn copy."
+    },
+    {
+      "card": "Quark, Humble Proprietor",
+      "take": "Three mana. A Treasure at the start of every upkeep, not just yours. Catch: you can't sacrifice Treasures."
+    }
+  ],
+  "question": "Kirk in the command zone or in the 99?"
+}

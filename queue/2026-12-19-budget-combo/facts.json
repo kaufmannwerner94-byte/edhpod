@@ -1,0 +1,37 @@
+{
+  "total": "$10.44 / \u20ac7.98",
+  "cards": [
+    {
+      "name": "Kitchen Finks",
+      "price_both": "$0.15 / \u20ac0.09",
+      "set_name": "Mystery Booster 2",
+      "oracle_text": "When this creature enters, you gain 2 life.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+      "retrieved_at": "2026-12-14T12:24:48Z",
+      "scryfall_uri": "https://scryfall.com/card/mb2/85/kitchen-finks?utm_source=api"
+    },
+    {
+      "name": "Solemnity",
+      "price_both": "$7.95 / \u20ac5.88",
+      "set_name": "Hour of Devastation",
+      "oracle_text": "Players can't get counters.\nCounters can't be put on artifacts, creatures, enchantments, or lands.",
+      "retrieved_at": "2026-12-14T12:24:48Z",
+      "scryfall_uri": "https://scryfall.com/card/hou/22/solemnity?utm_source=api"
+    },
+    {
+      "name": "Viscera Seer",
+      "price_both": "$1.04 / \u20ac0.60",
+      "set_name": "Magic 2011",
+      "oracle_text": "Sacrifice a creature: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+      "retrieved_at": "2026-12-14T12:24:49Z",
+      "scryfall_uri": "https://scryfall.com/card/m11/120/viscera-seer?utm_source=api"
+    },
+    {
+      "name": "Zulaport Cutthroat",
+      "price_both": "$1.30 / \u20ac1.41",
+      "set_name": "The List",
+      "oracle_text": "Whenever this creature or another creature you control dies, each opponent loses 1 life and you gain 1 life.",
+      "retrieved_at": "2026-12-14T12:24:49Z",
+      "scryfall_uri": "https://scryfall.com/card/plst/GNT-36/zulaport-cutthroat?utm_source=api"
+    }
+  ]
+}

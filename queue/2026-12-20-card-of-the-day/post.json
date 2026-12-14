@@ -1,0 +1,45 @@
+{
+  "format": "card-of-the-day",
+  "card": "Reanimate",
+  "source": "https://scryfall.com/card/jmp/270/reanimate?utm_source=api",
+  "slides": [
+    {
+      "number": "1 / 3",
+      "card_image": "../queue/2026-12-20-card-of-the-day/images/652271a0-80e8-4b9b-8823-26c1528378fc.png",
+      "card_name": "Reanimate",
+      "role": "Reanimation",
+      "works_in": "Any deck with black",
+      "price": "$10.25 / \u20ac8.19",
+      "hook": "One mana. The best creature in any graveyard is now yours."
+    },
+    {
+      "card_name": "Reanimate",
+      "reasons": [
+        {
+          "text": "Any graveyard, not just yours. Their best dead creature works too."
+        },
+        {
+          "text": "One mana means you can reanimate and still cast something else that turn."
+        },
+        {
+          "text": "Sorcery-speed is fine. It's cheap enough to fit into almost any turn."
+        }
+      ],
+      "plays_well_with": [
+        {
+          "name": "Entomb"
+        },
+        {
+          "name": "Buried Alive"
+        },
+        {
+          "name": "Animate Dead"
+        }
+      ],
+      "watch_out": "You lose life equal to its mana value. A ten-drop costs ten life. Count before you cast."
+    },
+    {
+      "question": "What's the first creature you'd put in your graveyard on purpose?"
+    }
+  ]
+}
