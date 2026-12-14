@@ -514,6 +514,14 @@ def poll(tg: Telegram) -> dict:
                 print("update %s: %s (ignored)" % (update["update_id"], ",".join(k for k in update if k != "update_id")))
         except Exception as error:  # one bad update must not block the rest
             print("::warning::update %s failed: %s" % (update.get("update_id"), error))
+            # The update is acknowledged anyway, so without this message a
+            # failed tap just looks like a button that does nothing.
+            try:
+                tg.send("⚠️ I couldn't process that (update %s): %s: %s\n\nPlease forward this "
+                        "to whoever maintains the bot." % (update.get("update_id"),
+                                                           type(error).__name__, error))
+            except Exception as notify_error:
+                print("::warning::could not report the failure: %s" % notify_error)
     print("processed %d update(s)" % len(updates))
     return result
 
