@@ -5,43 +5,32 @@ How posts get from `queue/` to Instagram, and the one-time setup to switch it on
 ## How it works
 
 ```
-every 5 min    "Approvals" workflow
-               ├─ new post in queue/?  → render it → Telegram: slides + caption + [✅ Approve] [❌ Reject]
-               └─ you tapped?          → record approved.json / rejected.json in the repo
-
 daily 17:01    "Daily post" workflow
-UTC            ├─ today's post approved? no → Telegram: "not approved yet" (approve → posts immediately)
-               ├─ rebuild from live Scryfall (fresh prices), render, alt text, compliance checks
+UTC            ├─ rebuild today's post from live Scryfall (fresh prices), render, alt text, compliance checks
                ├─ put slides on GitHub Pages (Instagram fetches images from a public URL)
-               ├─ publish via the official Instagram API
+               ├─ publish via the official Instagram API (no approval step)
                └─ Telegram: "✅ Published <link>"  or  "🚨 failed <log link>"
+
+after each     "Generate posts" workflow
+daily run      ├─ fewer than 7 days queued? → Claude writes posts until 14 are
+               ├─ every post: Scryfall data → write → build gates → fact-check against oracle text
+               └─ Telegram: "🆕 N new post(s) queued: …"  or  "🚨 Writing new posts failed …"
 
 weekly         "Check Instagram token" workflow (alerts on Telegram if the token stopped working)
 ```
 
-**Who starts the workflows:** cron-job.org (Part 6). GitHub's own schedule stays in the
-workflow files only as a backup, because GitHub starts it hours late on this repo
+**Who starts the workflows:** cron-job.org starts "Daily post" (Part 6). GitHub's own schedule
+stays in the workflow file only as a backup, because GitHub starts it hours late on this repo
 (a 17:00 run has started at 00:18). A late run still publishes the post of its own day,
-never tomorrow's.
+never tomorrow's. "Generate posts" starts by itself when a "Daily post" run finishes.
 
-**What you do by hand:** tap Approve or Reject in Telegram. There are also two one-time steps the Instagram API can't do: pin the welcome post (a single tap, and Telegram reminds you) and paste the bio.
+**What you do by hand:** nothing day to day. Read the post on Instagram when the Telegram message arrives. Two one-time steps the Instagram API can't do: pin the welcome post and paste the bio.
 
 **Safety rules built in:**
-- Nothing is posted without your approval.
-- An approval covers the exact words you saw. If the post is edited afterwards, you get a new preview to approve.
+- Posts are written only from Scryfall data and checked twice: by the build gates (cards exist, are Commander-legal, have current prices, the caption has the disclaimers, the text fits the slides) and by a separate fact-check against the oracle text. A post that still fails after two repairs is dropped, never published.
+- A post with a `rejected.json` is never published.
 - A post is never published twice.
 - Every failure is reported on Telegram.
-
-### Talking to the bot
-| You send | What happens |
-|---|---|
-| tap ✅ / ❌ | Approve / reject. The message then shows "↩️ … instead" if you change your mind |
-| any text right after a reject | Saved with the post as the note on what to change |
-| `/status` | Queue overview: approved ●, needs review ○, rejected ✗, published ✓ |
-| `/all` | Every post not yet published, each with its buttons, then **✅ Approve all** for the ones still waiting. It approves exactly the versions shown; anything edited since is skipped, and a rejected post stays rejected |
-| `/preview 2026-12-03` | Send that post's preview again (clears any earlier decision) |
-
-Your taps are picked up within about 5 minutes. At most 5 previews are waiting at a time; the next ones arrive as you answer.
 
 ---
 
@@ -176,27 +165,24 @@ You don't need App Review or Business Verification to publish to your own accoun
 
    | Job | URL (`https://api.github.com/repos/kaufmannwerner94-byte/edhpod/actions/workflows/…`) | Schedule | Body |
    |---|---|---|---|
-   | EDHPod Approvals | `…/approvals.yml/dispatches` | every 5 minutes | `{"ref":"main"}` |
    | EDHPod Daily post | `…/daily-post.yml/dispatches` | daily 17:01 UTC | `{"ref":"main","inputs":{"dry_run":"false"}}` |
 
-   A test run of the approvals job must answer **204**. **Never test-run the daily job**: it publishes today's post on the spot.
+   **Never test-run the daily job**: it publishes today's post on the spot. (An "EDHPod Approvals" job from the old setup is no longer needed; delete it.)
 
 ---
 
 ## Day to day
 
-- Keep about a week approved ahead. `/status` shows the runway, and every publish message warns when fewer than 3 posts are left.
-- **If you approve today's post after 17:00 UTC**, it goes out right away.
-- **If a post was rejected, or its date passed**, close the gap with `python3 pipeline/reschedule.py <date> --apply`, then commit and push.
-- **New content** is written by Claude into `queue/` as usual and pushed. The previews come to Telegram on their own.
-- **Approving locally still works:** `python3 pipeline/approve.py <date>`, then commit and push.
+- **New content** is written automatically by "Generate posts" (needs the `ANTHROPIC_API_KEY` secret). To write extra posts now: Actions → Generate posts → Run workflow → days. Posts written by hand into `queue/` and pushed work as before.
+- **To stop a queued post:** `python3 pipeline/approve.py` shows the queue; reject one by giving its folder a `rejected.json` (any JSON), then commit and push, and close the gap with `python3 pipeline/reschedule.py <date> --apply`.
 - **Tokens:** the `cron-job` GitHub token expires on the date in your calendar; renew it and paste the new one into both cron jobs. The Instagram token never expires; a weekly check alerts you on Telegram if Meta revokes it. The GitHub token (`github_pat_…`) does expire. Renew it before the date in your calendar; it's only needed for pushing from this machine.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `pipeline/telegram_bot.py` | Previews, button handling, notifications |
+| `pipeline/generate.py` | Writes new posts with Claude when the queue runs low |
+| `pipeline/telegram_bot.py` | Telegram notifications (the approval buttons are no longer used) |
 | `pipeline/daily.py` | The daily job (`prepare` / `publish`) |
 | `pipeline/instagram.py` | Instagram API client; `whoami`, `limit`, `refresh` |
 | `pipeline/queuekit.py` | Post states: queued, approved, rejected, published |
@@ -206,4 +192,4 @@ You don't need App Review or Business Verification to publish to your own accoun
 | `pipeline/reschedule.py` | Move unpublished posts to new dates |
 | `pipeline/build_welcome_post.py` | The pinned welcome / disclaimer post |
 | `pipeline/test_publish.py`, `test_telegram.py` | Tests against fake Instagram and Telegram |
-| `.github/workflows/` | `daily-post`, `approvals`, `refresh-token` (token check) |
+| `.github/workflows/` | `daily-post`, `generate-posts`, `refresh-token` (token check) |

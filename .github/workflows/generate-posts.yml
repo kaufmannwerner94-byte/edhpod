@@ -1,0 +1,91 @@
+name: Generate posts
+
+# Keeps the queue full. Runs after every "Daily post" run: when fewer than 7
+# days are queued, Claude writes posts until 14 are (pipeline/generate.py).
+# Posts are fact-checked against Scryfall and published without approval.
+#
+# Run it by hand from the Actions tab with "days" set to write that many posts
+# now, regardless of how full the queue is.
+
+on:
+  workflow_run:
+    workflows: ["Daily post"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Write this many posts now (0 = only top up when the queue is low)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write   # commit the new posts
+
+concurrency:
+  group: generate-posts
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      # The branch tip, not the commit the event points at: the daily run has
+      # just pushed published.json, and the queue must be read as it is now.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install "anthropic>=0.125,<2" requests pillow
+
+      - name: Write posts
+        id: generate
+        env:
+          DAYS: ${{ inputs.days }}
+        run: python pipeline/generate.py --days "${DAYS:-0}"
+
+      - name: Commit new posts
+        if: always() && steps.generate.outputs.created != '' && steps.generate.outputs.created != '0'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add queue
+          git commit -m "Generated ${{ steps.generate.outputs.created }} post(s)"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            sleep 10
+          done
+          exit 1
+
+      - name: Report on Telegram
+        if: always()
+        shell: bash
+        env:
+          CREATED: ${{ steps.generate.outputs.created }}
+          SUMMARY: ${{ steps.generate.outputs.summary }}
+          ERROR: ${{ steps.generate.outputs.error }}
+          RUNWAY: ${{ steps.generate.outputs.runway }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          [ -z "$TELEGRAM_BOT_TOKEN" ] && { echo "Telegram not configured"; exit 0; }
+          say() { python pipeline/telegram_bot.py notify "$1"; }
+          if [ -n "$CREATED" ] && [ "$CREATED" != "0" ]; then
+            say "🆕 $CREATED new post(s) queued: $SUMMARY"
+          fi
+          if [ "$ERROR" = "ANTHROPIC_API_KEY is not set" ]; then
+            [ -n "$RUNWAY" ] && [ "$RUNWAY" -lt 4 ] && say "⚠️ Only $RUNWAY day(s) of posts left and ANTHROPIC_API_KEY isn't set, so no new ones can be written."
+          elif [ -n "$ERROR" ] || [ "$JOB_STATUS" != "success" ]; then
+            say "🚨 Writing new posts failed${ERROR:+: $ERROR}. ${RUNWAY:-?} day(s) of posts are still queued. Log: $RUN_URL"
+          fi
+          exit 0
