@@ -1,0 +1,19 @@
+{
+  "card": "Cultivate",
+  "number": "1 / 3",
+  "role": "Ramp + color fixing",
+  "works_in": "Any deck with green",
+  "hook": "Three mana, two basic lands. One onto the battlefield, one into your hand.",
+  "reasons": [
+    "It fixes as well as it ramps. Grab the two colors your hand is missing.",
+    "The land in hand means you hit your next land drop too.",
+    "Basics only, so it never loses to nonbasic land hate."
+  ],
+  "plays_well_with": [
+    "Kodama's Reach",
+    "Tireless Provisioner",
+    "Avenger of Zendikar"
+  ],
+  "watch_out": "The land enters tapped. Cast it on turn three and you have nothing left over that turn.",
+  "question": "Cultivate or Kodama's Reach, and does it even matter?"
+}

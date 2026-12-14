@@ -1,0 +1,18 @@
+{
+  "retrieved_at": "2026-12-14T12:16:20Z",
+  "name": "Cultivate",
+  "mana_cost": "{2}{G}",
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.",
+  "color_identity": [
+    "G"
+  ],
+  "artist": "Anthony Palumbo",
+  "set_name": "Commander 2021",
+  "released_at": "2021-04-23",
+  "commander_legal": "legal",
+  "price_eur": "\u20ac0.33",
+  "price_both": "$0.41 / \u20ac0.33",
+  "scryfall_uri": "https://scryfall.com/card/c21/187/cultivate?utm_source=api"
+}

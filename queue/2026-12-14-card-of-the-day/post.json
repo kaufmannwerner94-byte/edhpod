@@ -1,0 +1,45 @@
+{
+  "format": "card-of-the-day",
+  "card": "Cultivate",
+  "source": "https://scryfall.com/card/c21/187/cultivate?utm_source=api",
+  "slides": [
+    {
+      "number": "1 / 3",
+      "card_image": "../queue/2026-12-14-card-of-the-day/images/bffc7f45-6f2c-401a-83a6-b36ce3e1948e.png",
+      "card_name": "Cultivate",
+      "role": "Ramp + color fixing",
+      "works_in": "Any deck with green",
+      "price": "$0.41 / \u20ac0.33",
+      "hook": "Three mana, two basic lands. One onto the battlefield, one into your hand."
+    },
+    {
+      "card_name": "Cultivate",
+      "reasons": [
+        {
+          "text": "It fixes as well as it ramps. Grab the two colors your hand is missing."
+        },
+        {
+          "text": "The land in hand means you hit your next land drop too."
+        },
+        {
+          "text": "Basics only, so it never loses to nonbasic land hate."
+        }
+      ],
+      "plays_well_with": [
+        {
+          "name": "Kodama's Reach"
+        },
+        {
+          "name": "Tireless Provisioner"
+        },
+        {
+          "name": "Avenger of Zendikar"
+        }
+      ],
+      "watch_out": "The land enters tapped. Cast it on turn three and you have nothing left over that turn."
+    },
+    {
+      "question": "Cultivate or Kodama's Reach, and does it even matter?"
+    }
+  ]
+}
