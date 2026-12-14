@@ -11,8 +11,7 @@ slide from a public URL. Between the two steps the workflow deploys `_site/`
 to GitHub Pages, which is that public URL.
 
 prepare
-    Finds today's post (UTC), refuses unless it is approved and unchanged
-    since approval, rebuilds it from live Scryfall data so prices are current,
+    Finds today's post (UTC), skips it only if it was rejected, rebuilds it from live Scryfall data so prices are current,
     re-renders the slides, writes alt text, runs checks.py, and copies the
     slides into the site directory under an unguessable path.
 
@@ -72,19 +71,12 @@ def prepare(args) -> int:
         output(skip="true", reason="published", folder=folder.name)
         return 0
 
-    state = queuekit.status(folder)
-    if args.allow_unapproved:
-        print("::warning::approval check skipped (--allow-unapproved); use only for dry runs")
-    elif state != "approved":
-        # Not an error: the workflow tells you on Telegram, and approving later
-        # in the day publishes it straight away.
-        reason = "rejected" if state == "rejected" else "unapproved"
-        print("not publishing: post is %s (%s)" % (reason, state))
-        output(skip="true", reason=reason, folder=folder.name)
+    # No approval step: every queued post goes out on its day. Only an
+    # explicit rejection (rejected.json) holds one back.
+    if queuekit.status(folder) == "rejected":
+        print("not publishing: post was rejected")
+        output(skip="true", reason="rejected", folder=folder.name)
         return 0
-    else:
-        approval = queuekit.read_json(folder / "approved.json")
-        print("approved  %s by %s" % (approval.get("approved_at"), approval.get("approved_by")))
 
     if not args.no_rebuild:
         rebuild(folder)
@@ -144,7 +136,7 @@ def publish(args) -> int:
         print("%s is already published" % folder.name)
         return 0
     if not args.dry_run:
-        queuekit.require_approved(folder)
+        queuekit.require_publishable(folder)
 
     caption = (folder / "caption.txt").read_text(encoding="utf-8").strip()
     alts = queuekit.read_json(folder / "alt.json")
@@ -197,11 +189,10 @@ def publish(args) -> int:
     record(folder, media_id, link, carousel, urls)
     print("PUBLISHED %s" % (link or media_id))
 
-    runway = queuekit.approved_runway(queuekit.date_of(folder))
-    print("runway    %d more day(s) approved and queued" % runway)
+    runway = queuekit.runway(queuekit.date_of(folder))
+    print("runway    %d more day(s) queued" % runway)
     if runway < 3:
-        print("::warning::Only %d approved post(s) queued after %s — approve more soon."
-              % (runway, queuekit.date_of(folder)))
+        print("::warning::Only %d post(s) queued after %s." % (runway, queuekit.date_of(folder)))
     output(permalink=link or media_id, runway=runway)
     return 0
 
@@ -226,7 +217,6 @@ def main() -> int:
     p.add_argument("--date", default="", help="YYYY-MM-DD; default: today from 17:00 UTC, before that yesterday")
     p.add_argument("--folder", default="", help="post folder name, overrides --date")
     p.add_argument("--site", required=True, help="directory to stage the public slides in")
-    p.add_argument("--allow-unapproved", action="store_true", help="for dry runs only")
     p.add_argument("--no-rebuild", action="store_true",
                    help="use the slides already on disk (local testing only)")
 

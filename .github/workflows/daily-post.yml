@@ -1,14 +1,13 @@
 name: Daily post
 
-# Publishes today's approved post from queue/ to Instagram at 17:00 UTC and
+# Publishes today's post from queue/ to Instagram at 17:00 UTC (no approval
+# step; only a rejected.json holds a post back) and
 # reports the outcome on Telegram. GitHub starts scheduled runs of this repo
 # hours late; a late run still publishes the post of the day it was meant for
 # (see current_slot in pipeline/queuekit.py), never tomorrow's.
 #
 # Run it by hand from the Actions tab to test: "dry run" (the default for
-# manual runs) does everything except the final publish call. The Approvals
-# workflow also starts it, with dry_run off, when you approve today's post
-# after 17:00.
+# manual runs) does everything except the final publish call.
 
 on:
   schedule:
@@ -23,10 +22,6 @@ on:
         description: "Dry run: build the post on Instagram but do not publish"
         type: boolean
         default: true
-      allow_unapproved:
-        description: "Skip the approval check (dry runs only)"
-        type: boolean
-        default: false
 
 permissions:
   contents: write   # commit published.json back
@@ -47,12 +42,6 @@ jobs:
     env:
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
-      - name: Refuse to publish unapproved content
-        if: ${{ inputs.allow_unapproved && !inputs.dry_run }}
-        run: |
-          echo "::error::allow_unapproved is only permitted together with dry_run"
-          exit 1
-
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
@@ -74,11 +63,9 @@ jobs:
         shell: bash
         env:
           POST_DATE: ${{ inputs.date }}
-          ALLOW_UNAPPROVED: ${{ inputs.allow_unapproved }}
         run: |
           args=(prepare --site _site)
           if [ -n "$POST_DATE" ]; then args+=(--date "$POST_DATE"); fi
-          if [ "$ALLOW_UNAPPROVED" = "true" ]; then args+=(--allow-unapproved); fi
           python pipeline/daily.py "${args[@]}"
 
       - name: Configure Pages
@@ -150,8 +137,6 @@ jobs:
           say() { python pipeline/telegram_bot.py notify "$1"; }
           if [ "$JOB_STATUS" != "success" ]; then
             say "🚨 Today's post failed${FOLDER:+ ($FOLDER)}. Nothing was published unless the log says otherwise. Log: $RUN_URL"
-          elif [ "$SKIP" = "true" ] && [ "$REASON" = "unapproved" ]; then
-            say "⏰ Today's post ($FOLDER) isn't approved yet, so nothing went out at 17:00 UTC. Approve its preview and it publishes right away. Send /preview $(echo "$FOLDER" | cut -c1-10) if you can't find it."
           elif [ "$SKIP" = "true" ] && [ "$REASON" = "rejected" ]; then
             say "⏸ Today's post ($FOLDER) was rejected, so nothing went out today. Run reschedule.py to close the gap."
           elif [ "$DRY_RUN" = "true" ]; then
@@ -159,6 +144,6 @@ jobs:
           elif [ -n "$PERMALINK" ]; then
             msg="✅ Published $FOLDER: $PERMALINK"
             [ "$FOLDER" != "${FOLDER%-welcome}" ] && msg="$msg  Now open it in the Instagram app → ⋯ → Pin to your profile."
-            [ -n "$RUNWAY" ] && [ "$RUNWAY" -lt 3 ] && msg="$msg  ⚠️ Only $RUNWAY approved post(s) left in the queue."
+            [ -n "$RUNWAY" ] && [ "$RUNWAY" -lt 3 ] && msg="$msg  ⚠️ Only $RUNWAY post(s) left in the queue."
             say "$msg"
           fi

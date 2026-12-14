@@ -194,6 +194,34 @@ def require_approved(folder: Path) -> dict:
     raise SystemExit("%s has not been approved — run approve.py %s" % (folder.name, date_of(folder)))
 
 
+def require_publishable(folder: Path) -> None:
+    """
+    Posts go out without approval. The only things that stop one are that it
+    is already on the feed or that someone explicitly rejected it.
+    """
+    state = status(folder)
+    if state == "published":
+        raise SystemExit("%s is already published" % folder.name)
+    if state == "rejected":
+        raise SystemExit("%s was rejected" % folder.name)
+
+
+def runway(after: str) -> int:
+    """
+    How many consecutive days after `after` have a post waiting to go out.
+    The number that says how long the channel survives if generation stops.
+    """
+    by_date = {date_of(f): f for f in all_posts()}
+    day = datetime.date.fromisoformat(after)
+    count = 0
+    while True:
+        day += datetime.timedelta(days=1)
+        folder = by_date.get(day.isoformat())
+        if not folder or status(folder) in ("published", "rejected"):
+            return count
+        count += 1
+
+
 def approved_runway(after: str) -> int:
     """
     How many consecutive days after `after` already have an approved post.

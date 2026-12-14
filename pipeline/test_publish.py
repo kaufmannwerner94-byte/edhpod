@@ -5,7 +5,7 @@ fake GitHub Pages, both served locally. No network, no token, no real post.
 
     python3 test_publish.py
 
-What it proves: approval is enforced, a dry run never publishes, the caption
+What it proves: a rejected post is never published, a dry run never publishes, the caption
 goes on the carousel and the alt text on the children, a re-run never posts
 twice — including when the publish call "fails" after Instagram actually
 accepted it.
@@ -154,15 +154,14 @@ class PublishTest(unittest.TestCase):
         self.queuekit.write_json(self.folder / "approved.json",
                                  {"fingerprint": self.queuekit.fingerprint(self.folder)})
 
-    def test_unapproved_is_refused(self):
-        with self.assertRaises(SystemExit):
-            self.run_publish()
-        self.assertEqual(META.publish_calls, 0)
+    def test_unapproved_is_published(self):
+        code, out = self.run_publish()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(META.publish_calls, 1)
 
-    def test_edit_after_approval_is_refused(self):
-        self.approve()
-        caption = self.folder / "caption.txt"
-        caption.write_text(caption.read_text() + "\nedited")
+    def test_rejected_is_refused(self):
+        self.queuekit.write_json(self.folder / "rejected.json",
+                                 {"fingerprint": self.queuekit.fingerprint(self.folder)})
         with self.assertRaises(SystemExit):
             self.run_publish()
         self.assertEqual(META.publish_calls, 0)
